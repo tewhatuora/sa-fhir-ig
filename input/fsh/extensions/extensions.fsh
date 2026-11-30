@@ -128,42 +128,51 @@ Extension: ApprovalDetail
 Id: approval-detail
 Title: "Approval Detail"
 Description: """
-Approval facts that have no existing FHIR element, including the Approval status and the provider (pharmacy)
-identity. Approval status is carried here because `ClaimResponse.status` is bound to the financial
-resource status value set, which cannot express ACTIVE, CANCELLED or REVOKED.
+Special Authority facts about an Entitlement (Approval) that have no existing `Coverage` element: the Approval status,
+approval type, originating Application Number, requestor (prescriber), provider (pharmacy), and schedule form number
+and version.
 
-`formNumber` and `formVersion` are facts about the Approval. They deliberately do **not** reuse the
-`Questionnaire.url|version` canonical used for submission.
+The Approval status is carried here because `Coverage.status` (financial resource status) cannot express ACTIVE,
+CANCELLED and REVOKED. `formNumber` and `formVersion` are facts about the Approval. They deliberately do **not** reuse
+the `Questionnaire.url|version` canonical used for submission.
 """
 * ^status = #draft
 * ^context[0].type = #element
-* ^context[0].expression = "ClaimResponse"
-* obeys sa-detail-1
+* ^context[0].expression = "Coverage"
 * extension contains
     approvalType 1..1 MS and
     status 1..1 MS and
+    applicationNumber 0..1 MS and
+    requestor 0..1 MS and
+    provider 0..1 MS and
     formNumber 0..1 MS and
-    formVersion 0..1 MS and
-    providerIdType 0..1 MS and
-    providerId 0..1 MS
+    formVersion 0..1 MS
 * extension[approvalType] ^short = "CHEM | RISK | HOSP | EXCP | TEMPLETON ..."
 * extension[approvalType].value[x] only code
 * extension[approvalType].valueCode from SAApprovalTypeVS (extensible)
 * extension[status] ^short = "ACTIVE | CANCELLED | REVOKED"
 * extension[status].value[x] only code
 * extension[status].valueCode from SAApprovalStatusVS (required)
-* extension[formNumber] ^short = "Schedule form number. Absent for EXCP and TEMPLETON."
+* extension[applicationNumber] ^short = "Application Number of the originating Application, where available"
+* extension[applicationNumber].value[x] only Identifier
+* extension[applicationNumber].valueIdentifier.system 1..1
+* extension[applicationNumber].valueIdentifier.system = $SA-ApplicationNumber (exactly)
+* extension[applicationNumber].valueIdentifier.value 1..1
+* extension[requestor] ^short = "Prescriber who requested the Approval - HPI CPN"
+* extension[requestor] ^definition = "The practitioner associated with the originating Application. Entitlements are always held against the practitioner's HPI CPN. A registration identifier is accepted as a search input only (see the requestor search parameter)."
+* extension[requestor].value[x] only Identifier
+* extension[requestor].valueIdentifier.system 1..1
+* extension[requestor].valueIdentifier.system = $HPI-CPN (exactly)
+* extension[requestor].valueIdentifier.value 1..1
+* extension[provider] ^short = "Pharmacy (provider) eligible to dispense under the Approval"
+* extension[provider] ^definition = "The pharmacy identifier, system-qualified so that the provider token search can match on system|value. Currently the pharmacy claimant number. Present only where the Approval carries a provider."
+* extension[provider].value[x] only Identifier
+* extension[provider].valueIdentifier.system 1..1
+* extension[provider].valueIdentifier.value 1..1
+* extension[formNumber] ^short = "Schedule form number. Absent where not applicable, e.g. EXCP and TEMPLETON."
 * extension[formNumber].value[x] only string
 * extension[formVersion] ^short = "Schedule form version. May be absent for older Approvals."
 * extension[formVersion].value[x] only string
-* extension[providerIdType] ^short = "CLAIMANT_NUMBER"
-* extension[providerIdType].value[x] only code
-* extension[providerIdType].valueCode from SAProviderIdTypeVS (required)
-* extension[providerId] ^short = "Pharmacy (provider) identifier"
-* extension[providerId] ^definition = "The pharmacy's identifier, system-qualified so that the approval-provider-id token search can match on system|value. Present only where the Approval carries a provider, e.g. a dispensing-linked Approval."
-* extension[providerId].value[x] only Identifier
-* extension[providerId].valueIdentifier.system 1..1
-* extension[providerId].valueIdentifier.value 1..1
 
 Extension: ApprovalCoverage
 Id: approval-coverage
@@ -176,7 +185,7 @@ form to derive coverage from, so their coverage is carried explicitly.
 """
 * ^status = #draft
 * ^context[0].type = #element
-* ^context[0].expression = "ClaimResponse"
+* ^context[0].expression = "Coverage"
 * obeys sa-cov-1 and sa-cov-2
 * extension contains
     type 1..1 MS and

@@ -116,45 +116,42 @@ Description: "Application outcome returned by GET [base]/ClaimResponse?request.i
 * request.identifier.value = "000123458"
 * outcome = #queued
 
-// --- Approval enquiry ---------------------------------------------------------
+// --- Entitlement enquiry ------------------------------------------------------
 
-Instance: sa-example-approval-chem
-InstanceOf: SAApprovalClaimResponse
+Instance: sa-example-entitlement-chem
+InstanceOf: SAEntitlementCoverage
 Usage: #example
-Title: "Example Approval - CHEM"
+Title: "Example Entitlement - CHEM"
 Description: "A standard CHEM Approval. Coverage is not returned; it is derivable from the form number and version."
 * meta.lastUpdated = "2026-10-14T10:35:07+13:00"
 * extension[approvalDetail].extension[approvalType].valueCode = #CHEM
 * extension[approvalDetail].extension[status].valueCode = #ACTIVE
+* extension[approvalDetail].extension[applicationNumber].valueIdentifier.system = $SA-ApplicationNumber
+* extension[approvalDetail].extension[applicationNumber].valueIdentifier.value = "000123456"
+* extension[approvalDetail].extension[requestor].valueIdentifier.system = $HPI-CPN
+* extension[approvalDetail].extension[requestor].valueIdentifier.value = "99ZZZZ"
 * extension[approvalDetail].extension[formNumber].valueString = "SA9999"
 * extension[approvalDetail].extension[formVersion].valueString = "a3f2b8c91d4e7062"
 * identifier.system = $SA-ApprovalNumber
 * identifier.value = "26SA0004567"
 * status = #active
-* type = $claim-type#pharmacy
-* use = #preauthorization
-* patient = Reference(sa-example-patient)
-* created = "2026-10-14T10:35:07+13:00"
-* insurer.display = "Health New Zealand | Te Whatu Ora"
-* requestor = Reference(sa-example-applicant)
-* request.identifier.system = $SA-ApplicationNumber
-* request.identifier.value = "000123456"
-* outcome = #complete
-* preAuthRef = "26SA0004567"
-* preAuthPeriod.start = "2026-10-14"
-* preAuthPeriod.end = "2027-10-14"
+* beneficiary = Reference(sa-example-patient)
+* period.start = "2026-10-14"
+* period.end = "2027-10-14"
+* payor.display = "Health New Zealand | Te Whatu Ora"
 
-Instance: sa-example-approval-nppa
-InstanceOf: SAApprovalClaimResponse
+Instance: sa-example-entitlement-nppa
+InstanceOf: SAEntitlementCoverage
 Usage: #example
-Title: "Example Approval - NPPA with explicit coverage and provider"
+Title: "Example Entitlement - NPPA with explicit coverage and provider"
 Description: "An exceptional circumstances (NPPA) Approval. There is no schedule form, so coverage is carried explicitly. The Approval is linked to a dispensing pharmacy."
 * meta.lastUpdated = "2026-09-01T09:00:00+12:00"
 * extension[approvalDetail].extension[approvalType].valueCode = #EXCP
 * extension[approvalDetail].extension[status].valueCode = #ACTIVE
-* extension[approvalDetail].extension[providerIdType].valueCode = #CLAIMANT_NUMBER
-* extension[approvalDetail].extension[providerId].valueIdentifier.system = $SA-ClaimantNumber
-* extension[approvalDetail].extension[providerId].valueIdentifier.value = "1234"
+* extension[approvalDetail].extension[requestor].valueIdentifier.system = $HPI-CPN
+* extension[approvalDetail].extension[requestor].valueIdentifier.value = "99ZZZZ"
+* extension[approvalDetail].extension[provider].valueIdentifier.system = $SA-ClaimantNumber
+* extension[approvalDetail].extension[provider].valueIdentifier.value = "1234"
 * extension[approvalCoverage].extension[type].valueCode = #EXPLICIT_PHARMACEUTICALS
 * extension[approvalCoverage].extension[pharmaceutical][0].extension[ctppId].valueString = "10000000000000"
 * extension[approvalCoverage].extension[pharmaceutical][0].extension[pharmacode].valueString = "2000001"
@@ -162,81 +159,64 @@ Description: "An exceptional circumstances (NPPA) Approval. There is no schedule
 * identifier.system = $SA-ApprovalNumber
 * identifier.value = "26NP0000088"
 * status = #active
-* type = $claim-type#pharmacy
-* use = #preauthorization
-* patient = Reference(sa-example-patient)
-* created = "2026-09-01T09:00:00+12:00"
-* insurer.display = "Health New Zealand | Te Whatu Ora"
-* requestor = Reference(sa-example-applicant)
-* outcome = #complete
-* preAuthRef = "26NP0000088"
-* preAuthPeriod.start = "2026-09-01"
-* preAuthPeriod.end = "2027-03-01"
+* beneficiary = Reference(sa-example-patient)
+* period.start = "2026-09-01"
+* period.end = "2027-03-01"
+* payor.display = "Health New Zealand | Te Whatu Ora"
 
-Instance: sa-example-approval-chem-v1
-InstanceOf: SAApprovalClaimResponse
+Instance: sa-example-entitlement-chem-v1
+InstanceOf: SAEntitlementCoverage
 Usage: #inline
-Title: "Example Approval - superseded version"
-Description: "An earlier, superseded version of a CHEM Approval, returned only with approval-version-state=ALL or PREVIOUS."
+Title: "Example Entitlement - superseded version"
+Description: "An earlier, superseded version of a CHEM Approval, returned only with version-state=ALL or PREVIOUS."
 * meta.lastUpdated = "2025-02-01T08:15:00+13:00"
 * extension[approvalDetail].extension[approvalType].valueCode = #CHEM
 * extension[approvalDetail].extension[status].valueCode = #ACTIVE
+* extension[approvalDetail].extension[requestor].valueIdentifier.system = $HPI-CPN
+* extension[approvalDetail].extension[requestor].valueIdentifier.value = "99ZZZZ"
 * extension[approvalDetail].extension[formNumber].valueString = "SA9999"
 * identifier.system = $SA-ApprovalNumber
 * identifier.value = "25SA0001234"
 * status = #active
-* type = $claim-type#pharmacy
-* use = #preauthorization
-* patient = Reference(sa-example-patient)
-* created = "2025-02-01T08:15:00+13:00"
-* insurer.display = "Health New Zealand | Te Whatu Ora"
-* requestor = Reference(sa-example-applicant)
-* outcome = #complete
-* preAuthRef = "25SA0001234"
-* preAuthPeriod.start = "2025-02-01"
-* preAuthPeriod.end = "2026-02-01"
+* beneficiary = Reference(sa-example-patient)
+* period.start = "2025-02-01"
+* period.end = "2026-02-01"
+* payor.display = "Health New Zealand | Te Whatu Ora"
 
-Instance: sa-example-approval-chem-v2
-InstanceOf: SAApprovalClaimResponse
+Instance: sa-example-entitlement-chem-v2
+InstanceOf: SAEntitlementCoverage
 Usage: #inline
-Title: "Example Approval - current version (revoked)"
-Description: "The current version of the same Approval after revocation. Same Approval Number; distinct ClaimResponse; later meta.lastUpdated."
+Title: "Example Entitlement - current version (revoked)"
+Description: "The current version of the same Approval after revocation. Same Approval Number; distinct Coverage; later meta.lastUpdated."
 * meta.lastUpdated = "2025-08-20T14:40:00+12:00"
 * extension[approvalDetail].extension[approvalType].valueCode = #CHEM
 * extension[approvalDetail].extension[status].valueCode = #REVOKED
+* extension[approvalDetail].extension[requestor].valueIdentifier.system = $HPI-CPN
+* extension[approvalDetail].extension[requestor].valueIdentifier.value = "99ZZZZ"
 * extension[approvalDetail].extension[formNumber].valueString = "SA9999"
 * identifier.system = $SA-ApprovalNumber
 * identifier.value = "25SA0001234"
-* status = #active
-* type = $claim-type#pharmacy
-* use = #preauthorization
-* patient = Reference(sa-example-patient)
-* created = "2025-08-20T14:40:00+12:00"
-* insurer.display = "Health New Zealand | Te Whatu Ora"
-* requestor = Reference(sa-example-applicant)
-* outcome = #complete
-* preAuthRef = "25SA0001234"
-* preAuthPeriod.start = "2025-02-01"
-* preAuthPeriod.end = "2026-02-01"
+* status = #cancelled
+* beneficiary = Reference(sa-example-patient)
+* period.start = "2025-02-01"
+* period.end = "2026-02-01"
+* payor.display = "Health New Zealand | Te Whatu Ora"
 
-Instance: sa-example-approval-search-all-versions
+Instance: sa-example-entitlement-search-all-versions
 InstanceOf: Bundle
 Usage: #example
-Title: "Example Approval search - all versions"
-Description: "Result of GET [base]/ClaimResponse?patient.identifier=https://standards.digital.health.nz/ns/nhi-id|ZZZ0016&approval-version-state=ALL, showing two versions of one Approval as distinct ClaimResponses ordered by meta.lastUpdated (most recent first)."
+Title: "Example Entitlement search - all versions"
+Description: "Result of POST [base]/Coverage/_search with patient.identifier=https://standards.digital.health.nz/ns/nhi-id|ZZZ0016 and version-state=ALL, showing two versions of one Approval as distinct Coverage resources ordered by meta.lastUpdated (most recent first)."
 * type = #searchset
 * total = 2
 * link[0].relation = "self"
-* link[0].url = "https://api.example.health.nz/fhir/ClaimResponse?patient.identifier=https://standards.digital.health.nz/ns/nhi-id|ZZZ0016&approval-version-state=ALL"
-* entry[0].fullUrl = "https://api.example.health.nz/fhir/ClaimResponse/sa-example-approval-chem-v2"
-* entry[0].resource = sa-example-approval-chem-v2
+* link[0].url = "https://api.example.health.nz/fhir/Coverage/_search"
+* entry[0].fullUrl = "https://api.example.health.nz/fhir/Coverage/sa-example-entitlement-chem-v2"
+* entry[0].resource = sa-example-entitlement-chem-v2
 * entry[0].search.mode = #match
-* entry[1].fullUrl = "https://api.example.health.nz/fhir/ClaimResponse/sa-example-approval-chem-v1"
-* entry[1].resource = sa-example-approval-chem-v1
+* entry[1].fullUrl = "https://api.example.health.nz/fhir/Coverage/sa-example-entitlement-chem-v1"
+* entry[1].resource = sa-example-entitlement-chem-v1
 * entry[1].search.mode = #match
 * entry[2].fullUrl = "https://api.example.health.nz/fhir/Patient/sa-example-patient"
 * entry[2].resource = sa-example-patient
 * entry[2].search.mode = #include
-* entry[3].fullUrl = "https://api.example.health.nz/fhir/Practitioner/sa-example-applicant"
-* entry[3].resource = sa-example-applicant
-* entry[3].search.mode = #include

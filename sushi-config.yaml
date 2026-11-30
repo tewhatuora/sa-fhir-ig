@@ -11,7 +11,7 @@ description: >-
   Sector facing FHIR API for submitting Special Authority Applications and
   enquiring on Special Authority Applications and Approvals.
 status: draft
-version: 0.1.3
+version: 0.2.0
 fhirVersion: 4.0.1
 copyrightYear: 2026+
 releaseLabel: draft # ci-build | draft | qa-preview | ballot | trial-use | release | update | normative+trial-use
@@ -53,7 +53,7 @@ pages:
   enquire-application.md:
     title: Enquire Application
   enquire-approval.md:
-    title: Enquire Approval
+    title: Enquire Entitlement
   form-identity.md:
     title: Form and Criterion Identity
   identifiers.md:
@@ -75,7 +75,7 @@ menu:
     Capability Statement: CapabilityStatement-SpecialAuthorityFHIRAPICapabilityStatement.html
     Submit Application: submit-application.html
     Enquire Application: enquire-application.html
-    Enquire Approval: enquire-approval.html
+    Enquire Entitlement: enquire-approval.html
     Validation and Outcomes: validation-and-outcomes.html
 #  Guidance:
 #    Form and Criterion Identity: form-identity.html
@@ -103,12 +103,12 @@ groups:
       - StructureDefinition/sa-practitioner
       - StructureDefinition/sa-organization
   responses:
-    name: Application and Approval Responses
-    description: Profiles returned by Submit Application, Enquire Application and Enquire Approval.
+    name: Application and Entitlement Responses
+    description: Profiles returned by Submit Application, Enquire Application and Enquire Entitlement.
     resources:
       - StructureDefinition/sa-response-bundle
       - StructureDefinition/sa-application-claimresponse
-      - StructureDefinition/sa-approval-claimresponse
+      - StructureDefinition/sa-entitlement-coverage
       - StructureDefinition/sa-outcome-operationoutcome
   extensions:
     name: Extensions
@@ -131,10 +131,11 @@ groups:
       - SearchParameter/claim-supportinginfo
       - SearchParameter/application-status
       - SearchParameter/approval-status
-      - SearchParameter/approval-valid-on
-      - SearchParameter/approval-expiring
-      - SearchParameter/approval-provider-id
-      - SearchParameter/approval-version-state
+      - SearchParameter/coverage-requestor
+      - SearchParameter/coverage-provider
+      - SearchParameter/coverage-period
+      - SearchParameter/coverage-period-end
+      - SearchParameter/version-state
   terminology:
     name: Terminology and Naming Systems
     description: Code systems, value sets and naming systems defined by this guide.
@@ -149,8 +150,6 @@ groups:
       - ValueSet/sa-approval-type
       - CodeSystem/sa-coverage-type
       - ValueSet/sa-coverage-type
-      - CodeSystem/sa-provider-id-type
-      - ValueSet/sa-provider-id-type
       - CodeSystem/sa-approval-version-state
       - ValueSet/sa-approval-version-state
       - CodeSystem/sa-supporting-info-category

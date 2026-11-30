@@ -27,22 +27,22 @@ prescriber authorities:
 {:.grid}
 
 All other NZ Base responsible-authority systems are also accepted; whether a practitioner is in scope of practice to apply
-is assessed by the service. `requestor:Practitioner.identifier` searches on `Claim` and `ClaimResponse` accept both the
-HPI CPN system and any of these registration systems.
+is assessed by the service. `requestor:Practitioner.identifier` searches on `Claim`, and the `requestor` search on `Coverage`, accept
+both the HPI CPN system and any of these registration systems.
 
 ### Special Authority identifiers
 
 | Identifier | Naming system | Used on |
 |---|---|---|
-| Application Number | [SA Application Number](NamingSystem-sa-application-number.html) | `Claim.identifier`, `ClaimResponse.request.identifier` |
-| Approval Number | [SA Approval Number](NamingSystem-sa-approval-number.html) | `ClaimResponse.identifier`, `ClaimResponse.preAuthRef` (value only) |
+| Application Number | [SA Application Number](NamingSystem-sa-application-number.html) | `Claim.identifier`, `ClaimResponse.request.identifier`, `approval-detail.applicationNumber` |
+| Approval Number | [SA Approval Number](NamingSystem-sa-approval-number.html) | `ClaimResponse.identifier`, `ClaimResponse.preAuthRef` (value only), `Coverage.identifier` |
 | Practice Id | [SA Practice Id](NamingSystem-sa-legacy-practice-id.html) | `Organization.identifier` |
-| Pharmacy claimant number | [SA Pharmacy Claimant Number](NamingSystem-sa-pharmacy-claimant-number.html) | `approval-detail.providerId` |
+| Pharmacy claimant number | [SA Pharmacy Claimant Number](NamingSystem-sa-pharmacy-claimant-number.html) | `approval-detail.provider` |
 | Pharmacode | [SA Pharmacode](NamingSystem-sa-pharmacode.html) | `Claim.item.productOrService.coding` (NPPA / panel only) |
 {:.grid}
 
 The Application Number is the only identifier carried on `Claim`. The Approval Number is an adjudication result and is
-carried only on `ClaimResponse`.
+carried on `ClaimResponse` (Application outcomes) and `Coverage` (Entitlement Enquiry), never on `Claim`.
 
 CTPP IDs use the NZMT system `http://nzmt.org.nz`.
 

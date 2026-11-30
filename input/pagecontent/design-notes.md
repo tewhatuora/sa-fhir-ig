@@ -53,6 +53,23 @@ The submission Bundle may contain an Organization, but no R4 `Claim` element is 
 practice once `provider` holds the Applicant (`facility` is a `Location`). The Organization is therefore an unreferenced
 entry in the Bundle, identified by its HPI identifier or Practice Id.
 
+### Entitlements as Coverage
+
+An Entitlement (Approval) is returned as a `Coverage` rather than a `ClaimResponse`. The Application outcome
+(`ClaimResponse`) and the Entitlement (`Coverage`) are two views of the same Approval: the first records the decision on
+an Application, the second the Approval as it stands now. Both carry the same Approval Number.
+
+`Coverage` has mandatory elements with no direct Special Authority equivalent:
+
+| Element | Approach |
+|---|---|
+| `Coverage.status` (1..1) | Derived from `approval-detail.status`: ACTIVE is `active`; CANCELLED and REVOKED are `cancelled` (invariant `sa-ent-1`). `approval-detail.status` is authoritative. |
+| `Coverage.payor` (1..\*) | One entry, `display` only, e.g. "Health New Zealand \| Te Whatu Ora" |
+| `Coverage.beneficiary` (1..1) | The patient |
+{:.grid}
+
+Coverage has no element for the prescriber or the pharmacy, so both are carried as identifiers in `approval-detail`.
+
 ### Requested pharmaceuticals (NPPA and panel)
 
 For NPPA and panel approval Applications, the requested pharmaceuticals are carried in
@@ -62,11 +79,12 @@ For NPPA and panel approval Applications, the requested pharmaceuticals are carr
 
 * **existing-approval** is a separate extension rather than a sub-extension of `application-status`, so
   `application-status` has an identical shape at submission and enquiry.
-* **approval-detail.providerId** is an `Identifier` (not a string) so that the
-  [approval-provider-id](SearchParameter-approval-provider-id.html) token search is system-qualified.
-* **approval-valid-on** has custom containment semantics (start &le; date &le; end); standard FHIR date search on a
-  Period does not mean this.
-* **approval-version-state** has no FHIRPath expression; it is a result-control parameter.
+* **approval-detail.requestor** and **approval-detail.provider** are `Identifier`s (not strings) so that the
+  [requestor](SearchParameter-coverage-requestor.html) and [provider](SearchParameter-coverage-provider.html) token
+  searches are system-qualified.
+* **period** on `Coverage` is a custom search parameter with containment semantics (start &le; date &le; end). FHIR R4
+  defines no `period` search parameter on `Coverage`.
+* **version-state** has no FHIRPath expression; it is a result-control parameter, not a replacement for `_history`.
 * **Version pinning** of the form canonical is enforced by the API against the authenticated client, so the profile can
   only warn (`sa-qr-2`).
 * `QuestionnaireResponse.status` is fixed to `completed`.

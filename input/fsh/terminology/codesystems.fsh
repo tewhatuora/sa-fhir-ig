@@ -54,7 +54,7 @@ Description: "All SA Application outcome codes."
 CodeSystem: SAApprovalStatusCS
 Id: sa-approval-status
 Title: "SA Approval Status"
-Description: "Status of a Special Authority Approval. Carried in the approval-detail extension because ClaimResponse.status (financial resource status) cannot express these meanings."
+Description: "Status of a Special Authority Approval. Carried in the approval-detail extension because Coverage.status (financial resource status) cannot express these meanings."
 * insert SACodeSystem
 * #ACTIVE "Active" "The Approval is in force."
 * #CANCELLED "Cancelled" "The Approval has been cancelled."
@@ -106,28 +106,12 @@ Description: "All SA Approval coverage type codes returned over FHIR."
 * insert SAValueSet
 * include codes from system SACoverageTypeCS
 
-// --- Provider id type ------------------------------------------------------
-
-CodeSystem: SAProviderIdTypeCS
-Id: sa-provider-id-type
-Title: "SA Provider Id Type"
-Description: "Identifier type for the provider (pharmacy) on an Approval. Fixed to CLAIMANT_NUMBER until pharmacies move to HPI Facility numbers."
-* insert SACodeSystem
-* #CLAIMANT_NUMBER "Claimant number" "Pharmacy claimant number."
-
-ValueSet: SAProviderIdTypeVS
-Id: sa-provider-id-type
-Title: "SA Provider Id Type"
-Description: "All SA provider id type codes."
-* insert SAValueSet
-* include codes from system SAProviderIdTypeCS
-
 // --- Approval version state ------------------------------------------------
 
 CodeSystem: SAApprovalVersionStateCS
 Id: sa-approval-version-state
 Title: "SA Approval Version State"
-Description: "Values for the approval-version-state search parameter."
+Description: "Values for the version-state search parameter on Coverage."
 * insert SACodeSystem
 * #LATEST "Latest" "Only the current version of each Approval (default)."
 * #PREVIOUS "Previous" "Only superseded versions of each Approval."

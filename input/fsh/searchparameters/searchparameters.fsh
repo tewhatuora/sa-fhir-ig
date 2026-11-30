@@ -4,10 +4,10 @@
 
 RuleSet: SASearchParameter(id, code)
 * url = "https://fhir-ig.digital.health.nz/special-authority/SearchParameter/{id}"
-* version = "0.1.3"
+* version = "0.2.0"
 * status = #draft
 * experimental = false
-* date = "2026-11-17"
+* date = "2026-11-30"
 * publisher = "Health New Zealand | Te Whatu Ora"
 * jurisdiction = urn:iso:std:iso:3166#NZ "New Zealand"
 * code = #{code}
@@ -54,7 +54,7 @@ Title: "Application status"
 * expression = "Claim.extension('https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/application-status').extension('status').value | ClaimResponse.extension('https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/application-status').extension('status').value"
 * xpathUsage = #normal
 
-// --- ClaimResponse (Approval) --------------------------------------------------
+// --- Coverage (Entitlement) -------------------------------------------------
 
 Instance: approval-status
 InstanceOf: SearchParameter
@@ -62,35 +62,35 @@ Usage: #definition
 Title: "Approval status"
 * insert SASearchParameter(approval-status, approval-status)
 * name = "ApprovalStatus"
-* description = "Approval status: ACTIVE, CANCELLED or REVOKED, as carried in the approval-detail extension. Narrows a result set."
-* base[0] = #ClaimResponse
+* description = "Special Authority Approval status: ACTIVE, CANCELLED or REVOKED, as carried in approval-detail.status. Narrows a result set."
+* base[0] = #Coverage
 * type = #token
-* expression = "ClaimResponse.extension('https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/approval-detail').extension('status').value"
+* expression = "Coverage.extension('https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/approval-detail').extension('status').value"
 * xpathUsage = #normal
 
-Instance: approval-valid-on
+Instance: coverage-period
 InstanceOf: SearchParameter
 Usage: #definition
-Title: "Approval valid on"
-* insert SASearchParameter(approval-valid-on, approval-valid-on)
-* name = "ApprovalValidOn"
-* description = "Matches Approvals whose preAuthPeriod contains the supplied date, i.e. preAuthPeriod.start <= date <= preAuthPeriod.end. This is containment of a single date, which differs from standard FHIR date search semantics on a Period, hence a custom parameter. Only the eq comparator is supported. Mutually exclusive with approval-expiring."
-* base[0] = #ClaimResponse
+Title: "Entitlement valid on"
+* insert SASearchParameter(coverage-period, period)
+* name = "CoveragePeriod"
+* description = "Matches Entitlements whose period contains the supplied date, i.e. period.start <= date <= period.end. This is containment of a single date. FHIR R4 defines no period search parameter on Coverage, hence a custom parameter. Only the eq comparator is supported. Mutually exclusive with period-end."
+* base[0] = #Coverage
 * type = #date
-* expression = "ClaimResponse.preAuthPeriod"
+* expression = "Coverage.period"
 * xpathUsage = #normal
 * comparator[0] = #eq
 
-Instance: approval-expiring
+Instance: coverage-period-end
 InstanceOf: SearchParameter
 Usage: #definition
-Title: "Approval expiring"
-* insert SASearchParameter(approval-expiring, approval-expiring)
-* name = "ApprovalExpiring"
-* description = "Range query on the Approval expiry date (preAuthPeriod.end), e.g. approval-expiring=ge2026-10-01&approval-expiring=le2026-12-31. Mutually exclusive with approval-valid-on."
-* base[0] = #ClaimResponse
+Title: "Entitlement expiry"
+* insert SASearchParameter(coverage-period-end, period-end)
+* name = "CoveragePeriodEnd"
+* description = "Range query on the Entitlement expiry date (period.end), e.g. period-end=ge2026-10-01&period-end=le2026-12-31. Mutually exclusive with period."
+* base[0] = #Coverage
 * type = #date
-* expression = "ClaimResponse.preAuthPeriod.end"
+* expression = "Coverage.period.end"
 * xpathUsage = #normal
 * comparator[0] = #eq
 * comparator[1] = #ge
@@ -98,24 +98,36 @@ Title: "Approval expiring"
 * comparator[3] = #gt
 * comparator[4] = #lt
 
-Instance: approval-provider-id
+Instance: coverage-requestor
 InstanceOf: SearchParameter
 Usage: #definition
-Title: "Approval provider id"
-* insert SASearchParameter(approval-provider-id, approval-provider-id)
-* name = "ApprovalProviderId"
-* description = "The provider (pharmacy) on the Approval, as carried in approval-detail.providerId. System-qualified against the provider id type namespace, e.g. approval-provider-id=https://fhir-ig.digital.health.nz/special-authority/ns/pharmacy-claimant-number|1234."
-* base[0] = #ClaimResponse
+Title: "Entitlement requestor"
+* insert SASearchParameter(coverage-requestor, requestor)
+* name = "CoverageRequestor"
+* description = "The prescriber associated with the originating Application, as carried in approval-detail.requestor. SHALL be system-qualified. Accepts the HPI CPN system, or an NZ responsible-authority registration system (e.g. https://standards.digital.health.nz/ns/medical-council-id). Entitlements are held against the CPN, so a registration identifier is resolved to a CPN before searching: if it resolves to no practitioner an empty search result is returned; if the lookup cannot be completed an error is returned."
+* base[0] = #Coverage
 * type = #token
-* expression = "ClaimResponse.extension('https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/approval-detail').extension('providerId').value"
+* expression = "Coverage.extension('https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/approval-detail').extension('requestor').value"
 * xpathUsage = #normal
 
-Instance: approval-version-state
+Instance: coverage-provider
 InstanceOf: SearchParameter
 Usage: #definition
-Title: "Approval version state"
-* insert SASearchParameter(approval-version-state, approval-version-state)
-* name = "ApprovalVersionState"
-* description = "Controls which Approval versions are returned: LATEST (default), PREVIOUS or ALL. This is a result-control parameter with no FHIRPath expression - Approval versions are not FHIR resource versions. Each version is returned as a distinct ClaimResponse ordered by meta.lastUpdated. Values are from the SA Approval Version State value set."
-* base[0] = #ClaimResponse
+Title: "Entitlement provider"
+* insert SASearchParameter(coverage-provider, provider)
+* name = "CoverageProvider"
+* description = "The provider (pharmacy) on the Entitlement, as carried in approval-detail.provider. SHALL be system-qualified, e.g. provider=https://fhir-ig.digital.health.nz/special-authority/ns/pharmacy-claimant-number|1234."
+* base[0] = #Coverage
+* type = #token
+* expression = "Coverage.extension('https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/approval-detail').extension('provider').value"
+* xpathUsage = #normal
+
+Instance: version-state
+InstanceOf: SearchParameter
+Usage: #definition
+Title: "Entitlement version state"
+* insert SASearchParameter(version-state, version-state)
+* name = "VersionState"
+* description = "Controls which Entitlement versions are returned: LATEST (default), PREVIOUS or ALL. This is a result-control parameter with no FHIRPath expression - Entitlement versions are not FHIR resource versions and this is not a replacement for _history. Each version is returned as a distinct Coverage ordered by meta.lastUpdated. Values are from the SA Approval Version State value set."
+* base[0] = #Coverage
 * type = #token

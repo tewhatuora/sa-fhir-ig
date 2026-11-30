@@ -26,7 +26,7 @@ InstanceOf: NamingSystem
 Usage: #definition
 Title: "SA Approval Number"
 * insert SANamingSystem(SAApprovalNumber, identifier, https://fhir-ig.digital.health.nz/special-authority/ns/approval-number)
-* description = "Special Authority Approval Number. Carried on ClaimResponse.identifier and ClaimResponse.preAuthRef."
+* description = "Special Authority Approval Number. Carried on ClaimResponse.identifier and ClaimResponse.preAuthRef for Application outcomes, and on Coverage.identifier for Entitlement Enquiry."
 
 Instance: sa-legacy-practice-id
 InstanceOf: NamingSystem
@@ -40,7 +40,7 @@ InstanceOf: NamingSystem
 Usage: #definition
 Title: "SA Pharmacy Claimant Number"
 * insert SANamingSystem(SAPharmacyClaimantNumber, identifier, https://fhir-ig.digital.health.nz/special-authority/ns/pharmacy-claimant-number)
-* description = "Pharmacy claimant number. Identifies the provider (pharmacy) on an Approval and is the system used by the approval-provider-id search parameter."
+* description = "Pharmacy claimant number. Identifies the provider (pharmacy) on an Entitlement (approval-detail.provider) and is the system used by the provider search parameter on Coverage."
 
 Instance: sa-pharmacode
 InstanceOf: NamingSystem

@@ -77,10 +77,10 @@ Description: "existing-approval is present only where the Application outcome is
 Severity: #error
 Expression: "extension('https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/existing-approval').exists() implies extension('https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/application-status').extension('outcome').where(value = 'DECLINED').exists()"
 
-Invariant: sa-detail-1
-Description: "providerIdType and providerId are either both present or both absent."
+Invariant: sa-ent-1
+Description: "Coverage.status SHALL be active where approval-detail.status is ACTIVE, and cancelled where it is CANCELLED or REVOKED."
 Severity: #error
-Expression: "extension('providerIdType').exists() = extension('providerId').exists()"
+Expression: "extension('https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/approval-detail').extension('status').value.select(iif($this = 'ACTIVE', 'active', 'cancelled')) = status"
 
 Invariant: sa-cov-1
 Description: "pharmaceutical is present if, and only if, type is EXPLICIT_PHARMACEUTICALS."
@@ -95,4 +95,4 @@ Expression: "extension('category').exists() = extension('type').where(value = 'P
 Invariant: sa-cov-3
 Description: "A pharmaceutical SHALL be identified by a pharmacode or a CTPP ID."
 Severity: #error
-Expression: "extension.where(url='pharmacode') and extension.where(url='ctppId')"
+Expression: "extension.where(url='pharmacode').exists() or extension.where(url='ctppId').exists()"

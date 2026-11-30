@@ -12,14 +12,14 @@ Usage: #definition
 Title: "Special Authority FHIR API"
 
 // * url = "https://fhir-ig.digital.health.nz/special-authority/CapabilityStatement/SpecialAuthorityCapabilityStatement"
-* version = "0.1.3"
+* version = "0.2.0"
 * name = "SpecialAuthorityFHIRAPICapabilityStatement"
 * title = "Special Authority FHIR Server Capability Statement"
 * description = "Health NZ | Te Whatu Ora Special Authority FHIR API"
 * status = #draft
 * experimental = false
 * kind = #instance
-* date = "2026-11-17"
+* date = "2026-11-30"
 * publisher = "Health New Zealand | Te Whatu Ora"
 * contact[+].name = "Health New Zealand | Te Whatu Ora"
 * contact[=].telecom[+].system = #url
@@ -80,24 +80,33 @@ Title: "Special Authority FHIR API"
 
 // --- ClaimResponse ---
 * rest[0].resource[1].type = #ClaimResponse
+* rest[0].resource[1].profile = "https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-application-claimresponse"
 * rest[0].resource[1].supportedProfile[0] = "https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-application-claimresponse"
-* rest[0].resource[1].supportedProfile[1] = "https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-approval-claimresponse"
-* rest[0].resource[1].documentation = "Application outcomes (searched by request.identifier) and Approvals (searched by Approval Number, NHI or practitioner). Search Approvals SHALL use POST ClaimResponse/_search and SHALL supply at least one of identifier, patient.identifier or requestor:Practitioner.identifier. approval-valid-on and approval-expiring are mutually exclusive."
+* rest[0].resource[1].documentation = "Application outcomes. Retrieve Application Outcome searches by request.identifier. Search Application by Approval Number searches by identifier with _include=ClaimResponse:request. Entitlements (Approvals) are enquired on Coverage."
 * rest[0].resource[1].interaction[0].code = #search-type
-* rest[0].resource[1].interaction[0].documentation = "Search Approvals with POST ClaimResponse/_search. Retrieve an Approval, Retrieve Application Outcome and Search Application by Approval Number use GET with system-qualified identifiers."
+* rest[0].resource[1].interaction[0].documentation = "Retrieve Application Outcome and Search Application by Approval Number use GET with system-qualified identifiers."
 * rest[0].resource[1].searchInclude[0] = "ClaimResponse:request"
 * rest[0].resource[1] insert SearchParam(identifier, http://hl7.org/fhir/SearchParameter/ClaimResponse-identifier, token, Approval Number. SHALL be system-qualified.)
 * rest[0].resource[1] insert SearchParam(request, http://hl7.org/fhir/SearchParameter/ClaimResponse-request, reference, Supports the chained form request.identifier=application-number-system|applicationNumber.)
-* rest[0].resource[1] insert SearchParam(patient, http://hl7.org/fhir/SearchParameter/ClaimResponse-patient, reference, Supports the chained form patient.identifier=nhi-system|NHI only.)
-* rest[0].resource[1] insert SearchParam(requestor, http://hl7.org/fhir/SearchParameter/ClaimResponse-requestor, reference, Supports requestor:Practitioner.identifier with the HPI CPN system or an NZ registration authority system.)
-* rest[0].resource[1] insert SearchParam(approval-status, https://fhir-ig.digital.health.nz/special-authority/SearchParameter/approval-status, token, ACTIVE | CANCELLED | REVOKED)
-* rest[0].resource[1] insert SearchParam(approval-valid-on, https://fhir-ig.digital.health.nz/special-authority/SearchParameter/approval-valid-on, date, Approvals valid on the supplied date.)
-* rest[0].resource[1] insert SearchParam(approval-expiring, https://fhir-ig.digital.health.nz/special-authority/SearchParameter/approval-expiring, date, Approvals expiring within a date range.)
-* rest[0].resource[1] insert SearchParam(approval-provider-id, https://fhir-ig.digital.health.nz/special-authority/SearchParameter/approval-provider-id, token, Provider - pharmacy - on the Approval. SHALL be system-qualified.)
-* rest[0].resource[1] insert SearchParam(approval-version-state, https://fhir-ig.digital.health.nz/special-authority/SearchParameter/approval-version-state, token, LATEST - default - or PREVIOUS or ALL.)
 * rest[0].resource[1].searchParam[+].name = "_elements"
 * rest[0].resource[1].searchParam[=].type = #special
 * rest[0].resource[1].searchParam[=].documentation = "Supported for Retrieve Application Outcome: _elements=extension,preAuthRef."
+
+// --- Coverage (Entitlement) ---
+* rest[0].resource[2].type = #Coverage
+* rest[0].resource[2].profile = "https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-entitlement-coverage"
+* rest[0].resource[2].supportedProfile[0] = "https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-entitlement-coverage"
+* rest[0].resource[2].documentation = "Special Authority Entitlements (Approvals). Retrieve an Entitlement uses GET with a system-qualified Approval Number. Search Entitlements SHALL use POST Coverage/_search and SHALL supply at least one of identifier, patient.identifier, requestor or provider; other parameters narrow a result set only. period and period-end are mutually exclusive. version-state defaults to LATEST."
+* rest[0].resource[2].interaction[0].code = #search-type
+* rest[0].resource[2].interaction[0].documentation = "Retrieve an Entitlement with GET Coverage?identifier=approval-number-system|approvalNumber. Search Entitlements with POST Coverage/_search."
+* rest[0].resource[2] insert SearchParam(identifier, http://hl7.org/fhir/SearchParameter/Coverage-identifier, token, Approval Number. SHALL be system-qualified.)
+* rest[0].resource[2] insert SearchParam(patient, http://hl7.org/fhir/SearchParameter/Coverage-patient, reference, Supports the chained form patient.identifier=nhi-system|NHI only.)
+* rest[0].resource[2] insert SearchParam(requestor, https://fhir-ig.digital.health.nz/special-authority/SearchParameter/coverage-requestor, token, Prescriber by HPI CPN or NZ registration identifier. SHALL be system-qualified.)
+* rest[0].resource[2] insert SearchParam(provider, https://fhir-ig.digital.health.nz/special-authority/SearchParameter/coverage-provider, token, Pharmacy on the Entitlement. SHALL be system-qualified.)
+* rest[0].resource[2] insert SearchParam(approval-status, https://fhir-ig.digital.health.nz/special-authority/SearchParameter/approval-status, token, ACTIVE | CANCELLED | REVOKED)
+* rest[0].resource[2] insert SearchParam(period, https://fhir-ig.digital.health.nz/special-authority/SearchParameter/coverage-period, date, Entitlements valid on the supplied date.)
+* rest[0].resource[2] insert SearchParam(period-end, https://fhir-ig.digital.health.nz/special-authority/SearchParameter/coverage-period-end, date, Entitlements expiring within a date range.)
+* rest[0].resource[2] insert SearchParam(version-state, https://fhir-ig.digital.health.nz/special-authority/SearchParameter/version-state, token, LATEST - default - or PREVIOUS or ALL.)
 
 
 // --- Resources returned only via _include or inside Bundles ---

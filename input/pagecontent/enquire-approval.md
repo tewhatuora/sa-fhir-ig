@@ -1,97 +1,107 @@
-An Approval is enquired **independently** of the Application that created it; no Application Number needs to be known.
-Approvals are returned as [SA Approval ClaimResponse](StructureDefinition-sa-approval-claimresponse.html) resources.
+An Entitlement (Approval) is enquired **independently** of the Application that created it; no Application Number
+needs to be known. Entitlements are returned as [SA Entitlement Coverage](StructureDefinition-sa-entitlement-coverage.html)
+resources.
 
-### How an Approval is represented
+A Special Authority Approval has two views in this API. The [SA Application ClaimResponse](StructureDefinition-sa-application-claimresponse.html)
+reports the outcome of an Application, including the Approval Number once approved. The `Coverage` described here is the
+resulting Entitlement from the approval as it stands now, including any later cancellation, revocation or update.
+
+### How an Entitlement is represented
 
 | FHIR element | Meaning |
 |---|---|
-| `identifier`, `preAuthRef` | Approval Number (same value in both) |
-| `preAuthPeriod.start` / `.end` | Effective and expiry dates. A lifetime Approval has a far-future expiry date; there is no sentinel value. |
-| `patient` | The patient (resolved from the NHI) |
-| `requestor` | The prescribing Practitioner who authored the originating Application |
-| `request` | The originating Application, where still retrievable |
-| `meta.lastUpdated` | When this Approval version was created |
-| [approval-detail](StructureDefinition-approval-detail.html) | Approval type, **status** (ACTIVE / CANCELLED / REVOKED), form number and version, provider (pharmacy) |
+| `identifier` | Approval Number |
+| `period.start` / `.end` | Effective and expiry dates. A lifetime Approval has a far-future expiry date; there is no sentinel value. |
+| `beneficiary` | The patient (resolved from the NHI) |
+| `meta.lastUpdated` | When this Entitlement version was created |
+| [approval-detail](StructureDefinition-approval-detail.html) | Approval type, **status** (ACTIVE / CANCELLED / REVOKED), originating Application Number, requestor (prescriber HPI CPN), provider (pharmacy), form number and version |
 | [approval-coverage](StructureDefinition-approval-coverage.html) | Coverage - **only** for NPPA and panel Approvals |
-| `status`, `outcome` | Always `active` and `complete`. Mandatory in FHIR R4; carry no Special Authority meaning. |
+| `status` | `active` or `cancelled`, derived from `approval-detail.status`. Mandatory in FHIR R4. |
+| `payor` | Display only. Mandatory in FHIR R4. |
 {:.grid}
 
-**Status.** `ClaimResponse.status` is bound to the financial resource status value set and cannot express the Approval
-statuses ACTIVE, CANCELLED or REVOKED. Read the Approval status from `approval-detail.status`.
+**Status.** `Coverage.status` is bound to the financial resource status value set and cannot express the Special
+Authority statuses. It is populated as `active` for ACTIVE and `cancelled` for CANCELLED and REVOKED, but
+`approval-detail.status` is authoritative: read it to tell a cancelled Approval from a revoked one.
 
 **Coverage.** A standard CHEM/RISK Approval's coverage is derivable from `approval-detail.formNumber` and `formVersion`
 against the schedule, so it is not returned. NPPA and panel Approvals have no schedule form, so their coverage is carried
 explicitly.
 
-**Freshness.** The ClaimResponse is built from the current Approval record on every enquiry. It is not a replay of
-the ClaimResponse returned at submission, because cancellation, revocation and update all create new Approval versions.
+**Freshness.** The Coverage is built from the current Entitlement record on every enquiry. It is not a replay of the
+ClaimResponse returned at submission, because cancellation, revocation and update all create new Entitlement versions.
 
-Examples: [CHEM Approval](ClaimResponse-sa-example-approval-chem.html),
-[NPPA Approval with coverage and provider](ClaimResponse-sa-example-approval-nppa.html).
+Examples: [CHEM Entitlement](Coverage-sa-example-entitlement-chem.html),
+[NPPA Entitlement with coverage and provider](Coverage-sa-example-entitlement-nppa.html).
 
-### Retrieve an Approval
+### Retrieve an Entitlement
 
 ```
-GET [base]/ClaimResponse?identifier=https://fhir-ig.digital.health.nz/special-authority/ns/approval-number|{approvalNumber}
+GET [base]/Coverage?identifier=https://fhir-ig.digital.health.nz/special-authority/ns/approval-number|{approvalNumber}
 ```
 
-### Search Approvals
+### Search Entitlements
 
-Search Approvals uses the FHIR **`POST [base]/ClaimResponse/_search`** form, with the search parameters in a form-encoded
+Search Entitlements uses the FHIR **`POST [base]/Coverage/_search`** form, with the search parameters in a form-encoded
 body.
 
 ```
-POST [base]/ClaimResponse/_search
+POST [base]/Coverage/_search
 Content-Type: application/x-www-form-urlencoded
 Accept: application/fhir+json
 
 patient.identifier=https://standards.digital.health.nz/ns/nhi-id|{nhi}
 &approval-status=ACTIVE
-&approval-valid-on=2026-09-18
+&period=2026-09-18
 ```
 
 | Filter | FHIR parameter | Example |
 |---|---|---|
+| Approval Number | `identifier` | `identifier=https://fhir-ig.digital.health.nz/special-authority/ns/approval-number\|26SA0004567` |
 | NHI | `patient.identifier` | `patient.identifier=https://standards.digital.health.nz/ns/nhi-id\|ZZZ0016` |
-| Prescriber by CPN | `requestor:Practitioner.identifier` | `requestor:Practitioner.identifier=https://standards.digital.health.nz/ns/hpi-person-id\|99ZZZZ` |
-| Prescriber by registration | `requestor:Practitioner.identifier` | `requestor:Practitioner.identifier=https://standards.digital.health.nz/ns/medical-council-id\|12345` |
+| Prescriber by CPN | [requestor](SearchParameter-coverage-requestor.html) | `requestor=https://standards.digital.health.nz/ns/hpi-person-id\|99ZZZZ` |
+| Prescriber by registration | [requestor](SearchParameter-coverage-requestor.html) | `requestor=https://standards.digital.health.nz/ns/medical-council-id\|12345` |
+| Pharmacy | [provider](SearchParameter-coverage-provider.html) | `provider=https://fhir-ig.digital.health.nz/special-authority/ns/pharmacy-claimant-number\|1234` |
 | Approval status | [approval-status](SearchParameter-approval-status.html) | `approval-status=ACTIVE` |
-| Valid on date | [approval-valid-on](SearchParameter-approval-valid-on.html) | `approval-valid-on=2026-09-18` |
-| Expiring between | [approval-expiring](SearchParameter-approval-expiring.html) | `approval-expiring=ge2026-10-01&approval-expiring=le2026-12-31` |
-| Provider (pharmacy) | [approval-provider-id](SearchParameter-approval-provider-id.html) | `approval-provider-id=https://fhir-ig.digital.health.nz/special-authority/ns/pharmacy-claimant-number\|1234` |
-| Version state | [approval-version-state](SearchParameter-approval-version-state.html) | `approval-version-state=ALL` |
+| Valid on date | [period](SearchParameter-coverage-period.html) | `period=2026-09-18` |
+| Expiring between | [period-end](SearchParameter-coverage-period-end.html) | `period-end=ge2026-10-01&period-end=le2026-12-31` |
+| Version state | [version-state](SearchParameter-version-state.html) | `version-state=ALL` |
 {:.grid}
 
 Rules:
 
-* A search SHALL supply at least one of the Approval Number (`identifier`), the NHI, or a practitioner identifier. The
-  other filters narrow a result set rather than define one. A search supplying none of these is rejected.
-* `approval-valid-on` and `approval-expiring` are **mutually exclusive**. Supplying both is rejected.
-* `approval-valid-on` matches Approvals whose `preAuthPeriod` **contains** the date. This is not standard FHIR date
-  search on a Period, which is why it is a custom parameter.
-* A registration search is a query-time input only. Approvals are stored against the practitioner's CPN, so the service
-  resolves the registration to a CPN first. If it does not resolve, an empty result set is returned.
+* A search SHALL supply at least one identifying criterion: the Approval Number (`identifier`), the NHI
+  (`patient.identifier`), a prescriber identifier (`requestor`) or a pharmacy identifier (`provider`). The other filters
+  narrow a result set rather than define one. A search supplying none of these is rejected.
+* Identifier searches SHALL be system-qualified. Use `ACTIVE`, `CANCELLED` or `REVOKED` for `approval-status`, and
+  `LATEST`, `PREVIOUS` or `ALL` for `version-state`.
+* `period` and `period-end` are **mutually exclusive**. Supplying both is rejected.
+* `period` matches Entitlements whose `period` **contains** the date. FHIR R4 defines no such search parameter on
+  `Coverage`, which is why it is a custom parameter.
+* A registration identifier is a search input only. Entitlements are held against the prescriber's HPI CPN, so the API
+  resolves the registration identifier to a CPN first. If the registration resolves to no practitioner, an empty search
+  result is returned. If the lookup cannot be completed, an error is returned rather than an empty result.
 
-### Approval versions
+### Entitlement versions
 
-Approval versions are **not** FHIR resource versions. `meta.versionId` is not populated and `vread` / `_history`
-are not supported. By default only the latest version of each Approval is returned. With `approval-version-state=ALL`,
-each version is returned as a **distinct** ClaimResponse sharing the same Approval Number, ordered by
+Entitlement versions are **not** FHIR resource versions. `meta.versionId` is not populated and `vread` / `_history`
+are not supported. By default (`version-state=LATEST`) only the latest version of each Entitlement is returned. With
+`version-state=ALL`, each version is returned as a **distinct** Coverage sharing the same Approval Number, ordered by
 `meta.lastUpdated`. `PREVIOUS` returns superseded versions only. A specific historical version cannot be retrieved
 directly.
 
-Example: [all versions of an Approval for a patient](Bundle-sa-example-approval-search-all-versions.html).
+Example: [all versions of an Entitlement for a patient](Bundle-sa-example-entitlement-search-all-versions.html).
 
 ### Worked examples
 
-Each example is the form-encoded body of `POST [base]/ClaimResponse/_search`.
+Each example is the form-encoded body of `POST [base]/Coverage/_search`.
 
 | Purpose | Search body |
 |---|---|
-| All (current and historical) Approvals for a patient | `patient.identifier={nhi-system}\|{nhi}&approval-version-state=ALL` |
-| Current Approvals for a patient valid today | `patient.identifier={nhi-system}\|{nhi}&approval-valid-on=2026-11-17` |
-| Current Approvals for a pharmacy | `approval-provider-id={claimant-number-system}\|{providerId}` |
-| Current Approvals by prescriber | `requestor:Practitioner.identifier={hpi-cpn-system}\|{cpn}` |
-| All Approvals by prescriber | `requestor:Practitioner.identifier={hpi-cpn-system}\|{cpn}&approval-version-state=ALL` |
-| Active Approvals expiring this quarter, by registration | `requestor:Practitioner.identifier={registration-system}\|{number}&approval-expiring=ge2026-10-01&approval-expiring=le2026-12-31&approval-status=ACTIVE` |
+| All (current and historical) Entitlements for a patient | `patient.identifier={nhi-system}\|{nhi}&version-state=ALL` |
+| Current Entitlements for a patient valid today | `patient.identifier={nhi-system}\|{nhi}&period=2026-11-30` |
+| Current Entitlements for a pharmacy | `provider={claimant-number-system}\|{providerId}` |
+| Current Entitlements by prescriber | `requestor={hpi-cpn-system}\|{cpn}` |
+| All Entitlements by prescriber | `requestor={hpi-cpn-system}\|{cpn}&version-state=ALL` |
+| Active Entitlements expiring this quarter, by registration | `requestor={registration-system}\|{number}&period-end=ge2026-10-01&period-end=le2026-12-31&approval-status=ACTIVE` |
 {:.grid}
