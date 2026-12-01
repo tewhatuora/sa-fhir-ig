@@ -1,6 +1,7 @@
 | Date | Version | Change |
 |---|---|---|
-| 2026-11-30 | 0.2.0 | **Breaking.** Entitlement (Approval) Enquiry now returns `Coverage` ([SA Entitlement Coverage](StructureDefinition-sa-entitlement-coverage.html)) instead of SA Approval ClaimResponse, which is removed. `approval-detail` now applies to `Coverage` and adds `applicationNumber`, `requestor` and `provider`; `providerIdType` and `providerId` are removed. `approval-coverage` now applies to `Coverage`. New Coverage search parameters `requestor`, `provider`, `period`, `period-end` and `version-state`; `approval-status` moves to Coverage; `approval-valid-on`, `approval-expiring`, `approval-provider-id` and `approval-version-state` are removed. Pharmacy (`provider`) is now an identifying search criterion. Scope for Entitlement Enquiry is `system/Coverage.rs`. The SA Provider Id Type code system is removed. Invariant `sa-cov-3` corrected to require a pharmacode **or** a CTPP ID. |
+| 2026-12-02 | 0.2.1 | Update to use new HNZ FHIR template. |
+| 2026-11-30 | 0.2.0 | Entitlement (Approval) Enquiry now returns `Coverage` ([SA Entitlement Coverage](StructureDefinition-sa-entitlement-coverage.html)) instead of SA Approval ClaimResponse, which is removed. |
 | 2026-11-17 | 0.1.3 | Search Applications and Search Approvals now use `POST [type]/_search`. Added the minimum search criteria for Search Applications. SA Practitioner `address` now uses the NZ Base `NzAddress` datatype, so the Applicant's suburb is carried in the NZ Base suburb extension. |
 | 2026-10-15 | 0.1.0 | Initial draft. |
 {:.grid}
