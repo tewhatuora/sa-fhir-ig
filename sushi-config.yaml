@@ -11,7 +11,7 @@ description: >-
   Sector facing FHIR API for submitting Special Authority Applications and
   enquiring on Special Authority Applications and Approvals.
 status: draft
-version: 0.2.2
+version: 0.2.3
 fhirVersion: 4.0.1
 copyrightYear: 2026+
 releaseLabel: draft # ci-build | draft | qa-preview | ballot | trial-use | release | update | normative+trial-use
@@ -52,7 +52,7 @@ pages:
     title: Submit Application
   enquire-application.md:
     title: Enquire Application
-  enquire-approval.md:
+  enquire-entitlement.md:
     title: Enquire Entitlement
   form-identity.md:
     title: Form and Criterion Identity
@@ -75,7 +75,7 @@ menu:
     Capability Statement: CapabilityStatement-SpecialAuthorityFHIRAPICapabilityStatement.html
     Submit Application: submit-application.html
     Enquire Application: enquire-application.html
-    Enquire Entitlement: enquire-approval.html
+    Enquire Entitlement: enquire-entitlement.html
     Validation and Outcomes: validation-and-outcomes.html
 #  Guidance:
 #    Form and Criterion Identity: form-identity.html

@@ -50,7 +50,7 @@ Monetary amounts are never present on a Special Authority Application or Approva
 | [Retrieve a submitted Application](enquire-application.html#retrieve-a-submitted-application) | `GET [base]/Claim?identifier=...&_include=...` |
 | [Retrieve Application Outcome](enquire-application.html#retrieve-application-outcome) | `GET [base]/ClaimResponse?request.identifier=...` |
 | [Search Applications](enquire-application.html#search-applications) | `POST [base]/Claim/_search` |
-| [Search Entitlements](enquire-approval.html#search-entitlements) | `POST [base]/Coverage/_search` |
+| [Search Entitlements](enquire-entitlement.html#search-entitlements) | `POST [base]/Coverage/_search` |
 {:.grid}
 
 `[base]` is the environment base URL, e.g. `https://api.sa.digital.health.nz/s2s/fhir/r4` in production (see
