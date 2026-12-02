@@ -25,7 +25,7 @@ sushi-config.yaml          IG metadata, dependencies, pages, menu, artifact grou
 ig.ini                     IG Publisher config (tewhatuora.fhir.template)
 input/fsh/aliases.fsh      All URIs (NZ Base, NZMT, SA naming systems)
 input/fsh/invariants.fsh   All sa-* invariants
-input/fsh/profiles/        Patient, Practitioner, Organization, Questionnaire(Response), Claim(Response), Bundles
+input/fsh/profiles/        Patient, Practitioner, Questionnaire(Response), Claim(Response), Bundles
 input/fsh/extensions/      referring-practitioner, request-for-waiver, submission-context, application-status,
                            existing-approval, approval-detail, approval-coverage
 input/fsh/searchparameters Custom SearchParameters

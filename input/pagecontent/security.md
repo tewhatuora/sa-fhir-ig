@@ -4,8 +4,8 @@ Authentication and authorisation follow the Health NZ Digital Services Hub secur
 
 * Every request requires a validated OAuth 2.0 access token and a validated signed **Request-Context** header.
 * The authenticated requester identity is taken from the token and Request-Context header, **never** from the FHIR payload.
-* Values asserted in the payload - the [submission-context](StructureDefinition-submission-context.html) extension, the
-  submitting Organization, and any practitioner CPN - are provenance only. They are checked for consistency with the
+* Values asserted in the payload - the [submission-context](StructureDefinition-submission-context.html) extension and
+  any practitioner CPN - are provenance only. They are checked for consistency with the
   authenticated context and never used for authentication or authorisation.
 
 #### Access tokens

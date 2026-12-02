@@ -1,5 +1,6 @@
 | Date | Version | Change |
 |---|---|---|
+| 2026-12-02 | 0.3.0 | The optional `Organization` is removed from the [SA Submission Bundle](StructureDefinition-sa-submission-bundle.html). Added the optional [application-type](StructureDefinition-application-type.html) extension on `Claim` (`INITIAL` or `RENEWAL`). |
 | 2026-12-02 | 0.2.3 | Move Enquire Entitlement page to `enquire-entitlement.html` from `enquire-approval.html`. |
 | 2026-12-02 | 0.2.2 | Update Entitlement Enquiry to improve documentation. |
 | 2026-12-02 | 0.2.1 | Update to use new HNZ FHIR template. |

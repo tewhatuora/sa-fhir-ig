@@ -57,6 +57,7 @@ InstanceOf: SAClaim
 Usage: #example
 Title: "Example Special Authority Application (Claim)"
 Description: "A standard Special Authority Application as submitted. No identifier (allocated by the API) and no item (coverage is derived from the form)."
+* extension[applicationType].valueCode = #INITIAL
 * status = #active
 * type = $claim-type#pharmacy
 * use = #preauthorization

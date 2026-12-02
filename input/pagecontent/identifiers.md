@@ -6,8 +6,6 @@ All identifier searches SHALL be system-qualified (`system|value`). Unqualified 
 |---|---|---|
 | NHI | `https://standards.digital.health.nz/ns/nhi-id` | `Patient.identifier` (mandatory) |
 | HPI CPN | `https://standards.digital.health.nz/ns/hpi-person-id` | `Practitioner.identifier` (Applicant, optional in payload) |
-| HPI Organisation | `https://standards.digital.health.nz/ns/hpi-organisation-id` | `Organization.identifier` |
-| HPI Facility | `https://standards.digital.health.nz/ns/hpi-facility-id` | `Organization.identifier` |
 {:.grid}
 
 ### Practitioner registration
@@ -36,7 +34,6 @@ systems. The `requestor` search on `Coverage` (Entitlements) accepts the HPI CPN
 |---|---|---|
 | Application Number | [SA Application Number](NamingSystem-sa-application-number.html) | `Claim.identifier`, `ClaimResponse.request.identifier`, `approval-detail.applicationNumber` |
 | Approval Number | [SA Approval Number](NamingSystem-sa-approval-number.html) | `ClaimResponse.identifier`, `ClaimResponse.preAuthRef` (value only), `Coverage.identifier` |
-| Practice Id | [SA Practice Id](NamingSystem-sa-legacy-practice-id.html) | `Organization.identifier` |
 | Pharmacy claimant number | [SA Pharmacy Claimant Number](NamingSystem-sa-pharmacy-claimant-number.html) | `approval-detail.provider` |
 | Pharmacode | [SA Pharmacode](NamingSystem-sa-pharmacode.html) | `Claim.item.productOrService.coding` (NPPA / panel only) |
 {:.grid}

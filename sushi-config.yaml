@@ -11,7 +11,7 @@ description: >-
   Sector facing FHIR API for submitting Special Authority Applications and
   enquiring on Special Authority Applications and Approvals.
 status: draft
-version: 0.2.3
+version: 0.3.0
 fhirVersion: 4.0.1
 copyrightYear: 2026+
 releaseLabel: draft # ci-build | draft | qa-preview | ballot | trial-use | release | update | normative+trial-use
@@ -101,7 +101,6 @@ groups:
       - StructureDefinition/sa-questionnaire
       - StructureDefinition/sa-patient
       - StructureDefinition/sa-practitioner
-      - StructureDefinition/sa-organization
   responses:
     name: Application and Entitlement Responses
     description: Profiles returned by Submit Application, Enquire Application and Enquire Entitlement.
@@ -116,6 +115,7 @@ groups:
     resources:
       - StructureDefinition/referring-practitioner
       - StructureDefinition/request-for-waiver
+      - StructureDefinition/application-type
       - StructureDefinition/submission-context
       - StructureDefinition/application-status
       - StructureDefinition/existing-approval
@@ -142,6 +142,8 @@ groups:
     resources:
       - CodeSystem/sa-application-status
       - ValueSet/sa-application-status
+      - CodeSystem/sa-application-type
+      - ValueSet/sa-application-type
       - CodeSystem/sa-application-outcome
       - ValueSet/sa-application-outcome
       - CodeSystem/sa-approval-status
@@ -157,6 +159,5 @@ groups:
       - ValueSet/sa-outcome-code
       - NamingSystem/sa-application-number
       - NamingSystem/sa-approval-number
-      - NamingSystem/sa-legacy-practice-id
       - NamingSystem/sa-pharmacy-claimant-number
       - NamingSystem/sa-pharmacode

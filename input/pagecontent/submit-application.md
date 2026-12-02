@@ -15,8 +15,7 @@ Bundle (collection)
 ├── QuestionnaireResponse    referenced from Claim.supportingInfo
 ├── Patient                  NHI identifier
 ├── Practitioner             Applicant
-├── Practitioner             Referrer (optional)
-└── Organization             submitting practice or facility (optional)
+└── Practitioner             Referrer (optional)
 ```
 
 `$submit` is used rather than a plain `POST /Claim` because the unit of submission is the Bundle. A Special Authority
@@ -32,6 +31,9 @@ Example: [submission Bundle](Bundle-sa-example-submission-bundle.html).
 * `provider` references the **Applicant** - the same Practitioner as `QuestionnaireResponse.author`.
 * `supportingInfo` contains exactly one entry with category `questionnaire-response` referencing the QuestionnaireResponse.
 * `identifier` is **absent** on submission. The Application Number is allocated by the service.
+* The [application-type](StructureDefinition-application-type.html) extension MAY be supplied with `INITIAL` or
+  `RENEWAL`. Any other value is rejected. Where it is absent, the service determines whether the Application is an
+  initial application or a renewal from the patient's existing Approvals.
 * `insurance` is mandatory in FHIR R4 and is populated with a single logical reference whose display is
   `Pharmaceutical Schedule`. It carries no other meaning.
 * `item` is supplied **only** for NPPA and panel approval Applications (see [Coverage](#coverage)).

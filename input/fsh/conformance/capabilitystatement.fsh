@@ -12,7 +12,7 @@ Usage: #definition
 Title: "Special Authority FHIR API"
 
 // * url = "https://fhir-ig.digital.health.nz/special-authority/CapabilityStatement/SpecialAuthorityCapabilityStatement"
-* version = "0.2.3"
+* version = "0.3.0"
 * name = "SpecialAuthorityFHIRAPICapabilityStatement"
 * title = "Special Authority FHIR Server Capability Statement"
 * description = "Health NZ | Te Whatu Ora Special Authority FHIR API"
@@ -125,6 +125,3 @@ Title: "Special Authority FHIR API"
 // * rest[0].resource[4].type = #Practitioner
 // * rest[0].resource[4].profile = "https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-practitioner"
 // * rest[0].resource[4].documentation = "Returned only inside Bundles or via _include. No direct interactions."
-// * rest[0].resource[5].type = #Organization
-// * rest[0].resource[5].profile = "https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-organization"
-// * rest[0].resource[5].documentation = "Returned only inside Bundles. No direct interactions."

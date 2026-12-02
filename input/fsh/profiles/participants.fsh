@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// Patient, Practitioner and Organization - derived from NZ Base
+// Patient and Practitioner - derived from NZ Base
 // ---------------------------------------------------------------------------
 
 Profile: SAPatient
@@ -80,30 +80,3 @@ parse `Address.line`. `NzAddress` building name, domicile code and geocode are n
 * address.postalCode MS
 * address.country MS
 * address.country ^comment = "ISO 3166 country code."
-
-Profile: SAOrganization
-Parent: $NzOrganization
-Id: sa-organization
-Title: "SA Organization"
-Description: """
-The submitting practice or facility. Optional in a submission. Derived from NZ Base `NzOrganization`.
-
-The Special Authority Practice Id is carried on `identifier` using the SA Practice Id naming system. Where both the
-payload and the authenticated context identify a practice and they disagree, the submission is rejected.
-"""
-* ^status = #draft
-* identifier MS
-* identifier ^slicing.discriminator.type = #value
-* identifier ^slicing.discriminator.path = "system"
-* identifier ^slicing.rules = #open
-* identifier contains
-    hpiOrganisation 0..1 MS and
-    hpiFacility 0..1 MS and
-    legacyPracticeId 0..1 MS
-* identifier[hpiOrganisation].system = $HPI-ORG (exactly)
-* identifier[hpiOrganisation].value 1..1
-* identifier[hpiFacility].system = $HPI-FAC (exactly)
-* identifier[hpiFacility].value 1..1
-* identifier[legacyPracticeId].system = $SA-LegacyPracticeId (exactly)
-* identifier[legacyPracticeId].value 1..1
-* name MS

@@ -49,6 +49,23 @@ Description: "All SA Application outcome codes."
 * insert SAValueSet
 * include codes from system SAApplicationOutcomeCS
 
+// --- Application type --------------------------------------------------------
+
+CodeSystem: SAApplicationTypeCS
+Id: sa-application-type
+Title: "SA Application Type"
+Description: "Whether a Special Authority Application is an initial application or a renewal of an existing Approval."
+* insert SACodeSystem
+* #INITIAL "Initial" "An initial application for a Special Authority Approval."
+* #RENEWAL "Renewal" "An application to renew an existing Special Authority Approval."
+
+ValueSet: SAApplicationTypeVS
+Id: sa-application-type
+Title: "SA Application Type"
+Description: "All SA Application type codes: INITIAL or RENEWAL."
+* insert SAValueSet
+* include codes from system SAApplicationTypeCS
+
 // --- Approval status -------------------------------------------------------
 
 CodeSystem: SAApprovalStatusCS

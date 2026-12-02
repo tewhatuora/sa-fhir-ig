@@ -47,12 +47,6 @@ enquiry results only, and defines the search parameter on both resources.
 The Approval Number is an adjudication result, so `Claim.identifier` carries only the Application Number. Approval
 Number search is on `ClaimResponse`, with `_include=ClaimResponse:request` to return the originating `Claim`.
 
-### Submitting Organization is unreferenced
-
-The submission Bundle may contain an Organization, but no R4 `Claim` element is suitable for referencing the submitting
-practice once `provider` holds the Applicant (`facility` is a `Location`). The Organization is therefore an unreferenced
-entry in the Bundle, identified by its HPI identifier or Practice Id.
-
 ### Entitlements as Coverage
 
 An Entitlement (Approval) is returned as a `Coverage` rather than a `ClaimResponse`. The Application outcome

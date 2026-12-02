@@ -73,7 +73,7 @@ Rules:
   [Search Application by Approval Number](#search-application-by-approval-number).
 * Filters may be combined.
 
-Search results are **summary** representations: referenced `Patient`, `Practitioner`, `Organization` and
+Search results are **summary** representations: referenced `Patient`, `Practitioner` and
 `QuestionnaireResponse` resources are not resolved. Use
 [Retrieve a submitted Application](#retrieve-a-submitted-application) for full detail.
 

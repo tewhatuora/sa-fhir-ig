@@ -5,7 +5,6 @@
 // NZ Base profiles and extensions
 Alias: $NzPatient = http://hl7.org.nz/fhir/StructureDefinition/NzPatient
 Alias: $NzPractitioner = http://hl7.org.nz/fhir/StructureDefinition/NzPractitioner
-Alias: $NzOrganization = http://hl7.org.nz/fhir/StructureDefinition/NzOrganization
 Alias: $NzAddress = http://hl7.org.nz/fhir/StructureDefinition/NzAddress
 Alias: $suburb = http://hl7.org.nz/fhir/StructureDefinition/suburb
 
@@ -28,6 +27,5 @@ Alias: $issue-type = http://hl7.org/fhir/issue-type
 // Special Authority naming systems
 Alias: $SA-ApplicationNumber = https://fhir-ig.digital.health.nz/special-authority/ns/application-number
 Alias: $SA-ApprovalNumber = https://fhir-ig.digital.health.nz/special-authority/ns/approval-number
-Alias: $SA-LegacyPracticeId = https://fhir-ig.digital.health.nz/special-authority/ns/legacy-practice-id
 Alias: $SA-ClaimantNumber = https://fhir-ig.digital.health.nz/special-authority/ns/pharmacy-claimant-number
 Alias: $SA-Pharmacode = https://fhir-ig.digital.health.nz/special-authority/ns/pharmacode

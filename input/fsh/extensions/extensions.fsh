@@ -31,6 +31,20 @@ Description: "Indicates the applicant is requesting a waiver. Treated as `false`
 
 // --- Claim extensions --------------------------------------------------------
 
+Extension: ApplicationType
+Id: application-type
+Title: "Application Type"
+Description: """
+Whether the Special Authority Application is an initial application (`INITIAL`) or a renewal of an existing Approval
+(`RENEWAL`). Optional. Where it is absent, the service determines the type from the patient's existing Approvals.
+"""
+* ^status = #draft
+* ^context[0].type = #element
+* ^context[0].expression = "Claim"
+* value[x] 1..1
+* value[x] only code
+* valueCode from SAApplicationTypeVS (required)
+
 Extension: SubmissionContext
 Id: submission-context
 Title: "Submission Context"

@@ -28,13 +28,6 @@ Title: "SA Approval Number"
 * insert SANamingSystem(SAApprovalNumber, identifier, https://fhir-ig.digital.health.nz/special-authority/ns/approval-number)
 * description = "Special Authority Approval Number. Carried on ClaimResponse.identifier and ClaimResponse.preAuthRef for Application outcomes, and on Coverage.identifier for Entitlement Enquiry."
 
-Instance: sa-legacy-practice-id
-InstanceOf: NamingSystem
-Usage: #definition
-Title: "SA Practice Id"
-* insert SANamingSystem(SALegacyPracticeId, identifier, https://fhir-ig.digital.health.nz/special-authority/ns/legacy-practice-id)
-* description = "Special Authority Practice Id, used on the submitting Organization."
-
 Instance: sa-pharmacy-claimant-number
 InstanceOf: NamingSystem
 Usage: #definition

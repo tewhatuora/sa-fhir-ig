@@ -9,7 +9,7 @@ Title: "SA Submission Bundle"
 Description: """
 The request body of `POST [base]/Claim/$submit`. A `collection` Bundle containing the Special Authority Application
 (`Claim`), the clinical criteria and answers (`QuestionnaireResponse`), the `Patient`, the Applicant and optional
-Referrer (`Practitioner`) and the optional submitting `Organization`. The Bundle is accepted or rejected atomically.
+Referrer (`Practitioner`). The Bundle is accepted or rejected atomically.
 
 All references between entries SHALL resolve within the Bundle.
 """
@@ -30,14 +30,12 @@ All references between entries SHALL resolve within the Bundle.
     claim 1..1 MS and
     questionnaireResponse 1..1 MS and
     patient 1..1 MS and
-    practitioner 1..2 MS and
-    organization 0..1 MS
+    practitioner 1..2 MS
 * entry[claim].resource only SAClaim
 * entry[questionnaireResponse].resource only SAQuestionnaireResponse
 * entry[patient].resource only SAPatient
 * entry[practitioner].resource only SAPractitioner
 * entry[practitioner] ^short = "Applicant, and optional Referrer"
-* entry[organization].resource only SAOrganization
 
 Profile: SAResponseBundle
 Parent: Bundle

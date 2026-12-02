@@ -32,7 +32,6 @@ assumptions are not adopted.
 | Questionnaire | [SA Questionnaire](StructureDefinition-sa-questionnaire.html) | Questionnaire | Constraints on the form canonical (not published in Phase 1) |
 | Patient | [SA Patient](StructureDefinition-sa-patient.html) | NZ Base `NzPatient` | The patient (NHI) |
 | Practitioner | [SA Practitioner](StructureDefinition-sa-practitioner.html) | NZ Base `NzPractitioner` | Applicant and Referrer |
-| Organization | [SA Organization](StructureDefinition-sa-organization.html) | NZ Base `NzOrganization` | Submitting practice or facility |
 | Bundle | [SA Response Bundle](StructureDefinition-sa-response-bundle.html) | Bundle | Response from `Claim/$submit` |
 | ClaimResponse | [SA Application ClaimResponse](StructureDefinition-sa-application-claimresponse.html) | ClaimResponse | Application status and outcome |
 | Coverage | [SA Entitlement Coverage](StructureDefinition-sa-entitlement-coverage.html) | Coverage | An Entitlement (Approval) |
