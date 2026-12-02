@@ -57,8 +57,9 @@ Title: "SA Approval Status"
 Description: "Status of a Special Authority Approval. Carried in the approval-detail extension because Coverage.status (financial resource status) cannot express these meanings."
 * insert SACodeSystem
 * #ACTIVE "Active" "The Approval is in force."
-* #CANCELLED "Cancelled" "The Approval has been cancelled."
-* #REVOKED "Revoked" "The Approval has been revoked."
+* #CANCELLED "Cancelled" "The Approval has been cancelled: its expiry date has been brought forward. It remains valid between its effective date and the new expiry date."
+* #REVOKED "Revoked" "The Approval has been revoked: it is treated as never having been in force."
+* #CLOSED "Closed" "The Approval has been closed, for example following the death of the patient."
 
 ValueSet: SAApprovalStatusVS
 Id: sa-approval-status

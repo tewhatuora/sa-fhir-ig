@@ -4,10 +4,10 @@
 
 RuleSet: SASearchParameter(id, code)
 * url = "https://fhir-ig.digital.health.nz/special-authority/SearchParameter/{id}"
-* version = "0.2.1"
+* version = "0.2.2"
 * status = #draft
 * experimental = false
-* date = "2026-11-30"
+* date = "2026-12-02"
 * publisher = "Health New Zealand | Te Whatu Ora"
 * jurisdiction = urn:iso:std:iso:3166#NZ "New Zealand"
 * code = #{code}
@@ -62,7 +62,7 @@ Usage: #definition
 Title: "Approval status"
 * insert SASearchParameter(approval-status, approval-status)
 * name = "ApprovalStatus"
-* description = "Special Authority Approval status: ACTIVE, CANCELLED or REVOKED, as carried in approval-detail.status. Narrows a result set."
+* description = "Special Authority Approval status: ACTIVE, CANCELLED, REVOKED or CLOSED, as carried in approval-detail.status. Narrows a result set."
 * base[0] = #Coverage
 * type = #token
 * expression = "Coverage.extension('https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/approval-detail').extension('status').value"
@@ -104,7 +104,7 @@ Usage: #definition
 Title: "Entitlement requestor"
 * insert SASearchParameter(coverage-requestor, requestor)
 * name = "CoverageRequestor"
-* description = "The prescriber associated with the originating Application, as carried in approval-detail.requestor. SHALL be system-qualified. Accepts the HPI CPN system, or an NZ responsible-authority registration system (e.g. https://standards.digital.health.nz/ns/medical-council-id). Entitlements are held against the CPN, so a registration identifier is resolved to a CPN before searching: if it resolves to no practitioner an empty search result is returned; if the lookup cannot be completed an error is returned."
+* description = "The prescriber associated with the originating Application, as carried in approval-detail.requestor. SHALL be system-qualified with the HPI CPN system, e.g. requestor=https://standards.digital.health.nz/ns/hpi-person-id|99ZZZZ. Entitlements are held against the CPN; searching by a registration identifier is not supported and is rejected."
 * base[0] = #Coverage
 * type = #token
 * expression = "Coverage.extension('https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/approval-detail').extension('requestor').value"

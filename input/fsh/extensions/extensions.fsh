@@ -133,7 +133,7 @@ approval type, originating Application Number, requestor (prescriber), provider 
 and version.
 
 The Approval status is carried here because `Coverage.status` (financial resource status) cannot express ACTIVE,
-CANCELLED and REVOKED. `formNumber` and `formVersion` are facts about the Approval. They deliberately do **not** reuse
+CANCELLED, REVOKED and CLOSED. `formNumber` and `formVersion` are facts about the Approval. They deliberately do **not** reuse
 the `Questionnaire.url|version` canonical used for submission.
 """
 * ^status = #draft
@@ -150,7 +150,7 @@ the `Questionnaire.url|version` canonical used for submission.
 * extension[approvalType] ^short = "CHEM | RISK | HOSP | EXCP | TEMPLETON ..."
 * extension[approvalType].value[x] only code
 * extension[approvalType].valueCode from SAApprovalTypeVS (extensible)
-* extension[status] ^short = "ACTIVE | CANCELLED | REVOKED"
+* extension[status] ^short = "ACTIVE | CANCELLED | REVOKED | CLOSED"
 * extension[status].value[x] only code
 * extension[status].valueCode from SAApprovalStatusVS (required)
 * extension[applicationNumber] ^short = "Application Number of the originating Application, where available"
@@ -159,7 +159,7 @@ the `Questionnaire.url|version` canonical used for submission.
 * extension[applicationNumber].valueIdentifier.system = $SA-ApplicationNumber (exactly)
 * extension[applicationNumber].valueIdentifier.value 1..1
 * extension[requestor] ^short = "Prescriber who requested the Approval - HPI CPN"
-* extension[requestor] ^definition = "The practitioner associated with the originating Application. Entitlements are always held against the practitioner's HPI CPN. A registration identifier is accepted as a search input only (see the requestor search parameter)."
+* extension[requestor] ^definition = "The practitioner associated with the originating Application. Entitlements are always held against the practitioner's HPI CPN, and the requestor search parameter accepts the HPI CPN only."
 * extension[requestor].value[x] only Identifier
 * extension[requestor].valueIdentifier.system 1..1
 * extension[requestor].valueIdentifier.system = $HPI-CPN (exactly)

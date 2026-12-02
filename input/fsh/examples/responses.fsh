@@ -123,6 +123,8 @@ InstanceOf: SAEntitlementCoverage
 Usage: #example
 Title: "Example Entitlement - CHEM"
 Description: "A standard CHEM Approval. Coverage is not returned; it is derivable from the form number and version."
+* text.status = #generated
+* text.div = "<div xmlns='http://www.w3.org/1999/xhtml'>Special Authority Approval 26SA0004567 (CHEM), ACTIVE, 2026-10-14 to 2027-10-14, NHI ZZZ0016</div>"
 * meta.lastUpdated = "2026-10-14T10:35:07+13:00"
 * extension[approvalDetail].extension[approvalType].valueCode = #CHEM
 * extension[approvalDetail].extension[status].valueCode = #ACTIVE
@@ -135,19 +137,25 @@ Description: "A standard CHEM Approval. Coverage is not returned; it is derivabl
 * identifier.system = $SA-ApprovalNumber
 * identifier.value = "26SA0004567"
 * status = #active
-* beneficiary = Reference(sa-example-patient)
+* beneficiary.type = "Patient"
+* beneficiary.identifier.system = $NHI
+* beneficiary.identifier.value = "ZZZ0016"
 * period.start = "2026-10-14"
 * period.end = "2027-10-14"
-* payor.display = "Health New Zealand | Te Whatu Ora"
+* payor.display = "Pharmac"
 
 Instance: sa-example-entitlement-nppa
 InstanceOf: SAEntitlementCoverage
 Usage: #example
 Title: "Example Entitlement - NPPA with explicit coverage and provider"
 Description: "An exceptional circumstances (NPPA) Approval. There is no schedule form, so coverage is carried explicitly. The Approval is linked to a dispensing pharmacy."
+* text.status = #generated
+* text.div = "<div xmlns='http://www.w3.org/1999/xhtml'>Special Authority Approval 26NP0000088 (EXCP), ACTIVE, 2026-09-01 to 2027-03-01, NHI ZZZ0016</div>"
 * meta.lastUpdated = "2026-09-01T09:00:00+12:00"
 * extension[approvalDetail].extension[approvalType].valueCode = #EXCP
 * extension[approvalDetail].extension[status].valueCode = #ACTIVE
+* extension[approvalDetail].extension[applicationNumber].valueIdentifier.system = $SA-ApplicationNumber
+* extension[approvalDetail].extension[applicationNumber].valueIdentifier.value = "000123460"
 * extension[approvalDetail].extension[requestor].valueIdentifier.system = $HPI-CPN
 * extension[approvalDetail].extension[requestor].valueIdentifier.value = "99ZZZZ"
 * extension[approvalDetail].extension[provider].valueIdentifier.system = $SA-ClaimantNumber
@@ -159,16 +167,20 @@ Description: "An exceptional circumstances (NPPA) Approval. There is no schedule
 * identifier.system = $SA-ApprovalNumber
 * identifier.value = "26NP0000088"
 * status = #active
-* beneficiary = Reference(sa-example-patient)
+* beneficiary.type = "Patient"
+* beneficiary.identifier.system = $NHI
+* beneficiary.identifier.value = "ZZZ0016"
 * period.start = "2026-09-01"
 * period.end = "2027-03-01"
-* payor.display = "Health New Zealand | Te Whatu Ora"
+* payor.display = "Pharmac"
 
 Instance: sa-example-entitlement-chem-v1
 InstanceOf: SAEntitlementCoverage
 Usage: #inline
 Title: "Example Entitlement - superseded version"
 Description: "An earlier, superseded version of a CHEM Approval, returned only with version-state=ALL or PREVIOUS."
+* text.status = #generated
+* text.div = "<div xmlns='http://www.w3.org/1999/xhtml'>Special Authority Approval 25SA0001234 (CHEM), ACTIVE, 2025-02-01 to 2026-02-01, NHI ZZZ0016</div>"
 * meta.lastUpdated = "2025-02-01T08:15:00+13:00"
 * extension[approvalDetail].extension[approvalType].valueCode = #CHEM
 * extension[approvalDetail].extension[status].valueCode = #ACTIVE
@@ -178,16 +190,20 @@ Description: "An earlier, superseded version of a CHEM Approval, returned only w
 * identifier.system = $SA-ApprovalNumber
 * identifier.value = "25SA0001234"
 * status = #active
-* beneficiary = Reference(sa-example-patient)
+* beneficiary.type = "Patient"
+* beneficiary.identifier.system = $NHI
+* beneficiary.identifier.value = "ZZZ0016"
 * period.start = "2025-02-01"
 * period.end = "2026-02-01"
-* payor.display = "Health New Zealand | Te Whatu Ora"
+* payor.display = "Pharmac"
 
 Instance: sa-example-entitlement-chem-v2
 InstanceOf: SAEntitlementCoverage
 Usage: #inline
 Title: "Example Entitlement - current version (revoked)"
 Description: "The current version of the same Approval after revocation. Same Approval Number; distinct Coverage; later meta.lastUpdated."
+* text.status = #generated
+* text.div = "<div xmlns='http://www.w3.org/1999/xhtml'>Special Authority Approval 25SA0001234 (CHEM), REVOKED, 2025-02-01 to 2026-02-01, NHI ZZZ0016</div>"
 * meta.lastUpdated = "2025-08-20T14:40:00+12:00"
 * extension[approvalDetail].extension[approvalType].valueCode = #CHEM
 * extension[approvalDetail].extension[status].valueCode = #REVOKED
@@ -197,10 +213,12 @@ Description: "The current version of the same Approval after revocation. Same Ap
 * identifier.system = $SA-ApprovalNumber
 * identifier.value = "25SA0001234"
 * status = #cancelled
-* beneficiary = Reference(sa-example-patient)
+* beneficiary.type = "Patient"
+* beneficiary.identifier.system = $NHI
+* beneficiary.identifier.value = "ZZZ0016"
 * period.start = "2025-02-01"
 * period.end = "2026-02-01"
-* payor.display = "Health New Zealand | Te Whatu Ora"
+* payor.display = "Pharmac"
 
 Instance: sa-example-entitlement-search-all-versions
 InstanceOf: Bundle
@@ -210,13 +228,10 @@ Description: "Result of POST [base]/Coverage/_search with patient.identifier=htt
 * type = #searchset
 * total = 2
 * link[0].relation = "self"
-* link[0].url = "https://api.example.health.nz/fhir/Coverage/_search"
-* entry[0].fullUrl = "https://api.example.health.nz/fhir/Coverage/sa-example-entitlement-chem-v2"
+* link[0].url = "https://api.sa.digital.health.nz/s2s/fhir/r4/Coverage/_search"
+* entry[0].fullUrl = "urn:uuid:7b0d3c1e-2a44-4f6e-9b1d-3e5f8a2c6d01"
 * entry[0].resource = sa-example-entitlement-chem-v2
 * entry[0].search.mode = #match
-* entry[1].fullUrl = "https://api.example.health.nz/fhir/Coverage/sa-example-entitlement-chem-v1"
+* entry[1].fullUrl = "urn:uuid:7b0d3c1e-2a44-4f6e-9b1d-3e5f8a2c6d02"
 * entry[1].resource = sa-example-entitlement-chem-v1
 * entry[1].search.mode = #match
-* entry[2].fullUrl = "https://api.example.health.nz/fhir/Patient/sa-example-patient"
-* entry[2].resource = sa-example-patient
-* entry[2].search.mode = #include

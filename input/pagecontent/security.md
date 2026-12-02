@@ -26,7 +26,6 @@ e.g. `https://api.sa.digital.health.nz` in production.
 | [Search Applications](enquire-application.html#search-applications) | `POST [base]/Claim/_search` | `system/Claim.rs` |
 | [Retrieve Application Outcome](enquire-application.html#retrieve-application-outcome) | `GET [base]/ClaimResponse?request.identifier=...` | `system/ClaimResponse.rs` |
 | [Search Application by Approval Number](enquire-application.html#search-application-by-approval-number) | `GET [base]/ClaimResponse?identifier=...` | `system/ClaimResponse.rs` |
-| [Retrieve an Entitlement](enquire-approval.html#retrieve-an-entitlement) | `GET [base]/Coverage?identifier=...` | `system/Coverage.rs` |
 | [Search Entitlements](enquire-approval.html#search-entitlements) | `POST [base]/Coverage/_search` | `system/Coverage.rs` |
 {:.grid}
 

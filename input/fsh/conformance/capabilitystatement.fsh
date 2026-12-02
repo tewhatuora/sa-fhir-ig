@@ -12,14 +12,14 @@ Usage: #definition
 Title: "Special Authority FHIR API"
 
 // * url = "https://fhir-ig.digital.health.nz/special-authority/CapabilityStatement/SpecialAuthorityCapabilityStatement"
-* version = "0.2.1"
+* version = "0.2.2"
 * name = "SpecialAuthorityFHIRAPICapabilityStatement"
 * title = "Special Authority FHIR Server Capability Statement"
 * description = "Health NZ | Te Whatu Ora Special Authority FHIR API"
 * status = #draft
 * experimental = false
 * kind = #instance
-* date = "2026-11-30"
+* date = "2026-12-02"
 * publisher = "Health New Zealand | Te Whatu Ora"
 * contact[+].name = "Health New Zealand | Te Whatu Ora"
 * contact[=].telecom[+].system = #url
@@ -96,17 +96,23 @@ Title: "Special Authority FHIR API"
 * rest[0].resource[2].type = #Coverage
 * rest[0].resource[2].profile = "https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-entitlement-coverage"
 * rest[0].resource[2].supportedProfile[0] = "https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-entitlement-coverage"
-* rest[0].resource[2].documentation = "Special Authority Entitlements (Approvals). Retrieve an Entitlement uses GET with a system-qualified Approval Number. Search Entitlements SHALL use POST Coverage/_search and SHALL supply at least one of identifier, patient.identifier, requestor or provider; other parameters narrow a result set only. period and period-end are mutually exclusive. version-state defaults to LATEST."
+* rest[0].resource[2].documentation = "Special Authority Entitlements (Approvals). Search Entitlements SHALL use POST Coverage/_search and SHALL supply at least one of identifier, patient.identifier, requestor or provider; other parameters narrow a result set only. period and period-end are mutually exclusive. version-state defaults to LATEST. Results are paged with _count and page; Bundle.total is always returned and there are no next or previous links."
 * rest[0].resource[2].interaction[0].code = #search-type
-* rest[0].resource[2].interaction[0].documentation = "Retrieve an Entitlement with GET Coverage?identifier=approval-number-system|approvalNumber. Search Entitlements with POST Coverage/_search."
+* rest[0].resource[2].interaction[0].documentation = "Search Entitlements with POST Coverage/_search. To find an Entitlement by Approval Number supply identifier=approval-number-system|approvalNumber in the search body."
 * rest[0].resource[2] insert SearchParam(identifier, http://hl7.org/fhir/SearchParameter/Coverage-identifier, token, Approval Number. SHALL be system-qualified.)
 * rest[0].resource[2] insert SearchParam(patient, http://hl7.org/fhir/SearchParameter/Coverage-patient, reference, Supports the chained form patient.identifier=nhi-system|NHI only.)
-* rest[0].resource[2] insert SearchParam(requestor, https://fhir-ig.digital.health.nz/special-authority/SearchParameter/coverage-requestor, token, Prescriber by HPI CPN or NZ registration identifier. SHALL be system-qualified.)
+* rest[0].resource[2] insert SearchParam(requestor, https://fhir-ig.digital.health.nz/special-authority/SearchParameter/coverage-requestor, token, Prescriber by HPI CPN only. SHALL be system-qualified with the HPI CPN system.)
 * rest[0].resource[2] insert SearchParam(provider, https://fhir-ig.digital.health.nz/special-authority/SearchParameter/coverage-provider, token, Pharmacy on the Entitlement. SHALL be system-qualified.)
-* rest[0].resource[2] insert SearchParam(approval-status, https://fhir-ig.digital.health.nz/special-authority/SearchParameter/approval-status, token, ACTIVE | CANCELLED | REVOKED)
+* rest[0].resource[2] insert SearchParam(approval-status, https://fhir-ig.digital.health.nz/special-authority/SearchParameter/approval-status, token, ACTIVE | CANCELLED | REVOKED | CLOSED)
 * rest[0].resource[2] insert SearchParam(period, https://fhir-ig.digital.health.nz/special-authority/SearchParameter/coverage-period, date, Entitlements valid on the supplied date.)
 * rest[0].resource[2] insert SearchParam(period-end, https://fhir-ig.digital.health.nz/special-authority/SearchParameter/coverage-period-end, date, Entitlements expiring within a date range.)
 * rest[0].resource[2] insert SearchParam(version-state, https://fhir-ig.digital.health.nz/special-authority/SearchParameter/version-state, token, LATEST - default - or PREVIOUS or ALL.)
+* rest[0].resource[2].searchParam[+].name = "_count"
+* rest[0].resource[2].searchParam[=].type = #number
+* rest[0].resource[2].searchParam[=].documentation = "Page size. Default 20, maximum 100. Supplied in the POST Coverage/_search body."
+* rest[0].resource[2].searchParam[+].name = "page"
+* rest[0].resource[2].searchParam[=].type = #number
+* rest[0].resource[2].searchParam[=].documentation = "Result-control parameter: the page to return, starting at 1 (default 1). Supplied in the POST Coverage/_search body. The searchset Bundle always carries total and has no next or previous links; to page, repeat the same search with page incremented. Results are ordered by meta.lastUpdated, most recent first; _sort is not supported."
 
 
 // --- Resources returned only via _include or inside Bundles ---

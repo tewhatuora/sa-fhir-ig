@@ -78,7 +78,7 @@ Severity: #error
 Expression: "extension('https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/existing-approval').exists() implies extension('https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/application-status').extension('outcome').where(value = 'DECLINED').exists()"
 
 Invariant: sa-ent-1
-Description: "Coverage.status SHALL be active where approval-detail.status is ACTIVE, and cancelled where it is CANCELLED or REVOKED."
+Description: "Coverage.status SHALL be active where approval-detail.status is ACTIVE, and cancelled where it is CANCELLED, REVOKED or CLOSED."
 Severity: #error
 Expression: "extension('https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/approval-detail').extension('status').value.select(iif($this = 'ACTIVE', 'active', 'cancelled')) = status"
 

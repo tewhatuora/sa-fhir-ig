@@ -27,8 +27,8 @@ prescriber authorities:
 {:.grid}
 
 All other NZ Base responsible-authority systems are also accepted; whether a practitioner is in scope of practice to apply
-is assessed by the service. `requestor:Practitioner.identifier` searches on `Claim`, and the `requestor` search on `Coverage`, accept
-both the HPI CPN system and any of these registration systems.
+is assessed by the service. `requestor:Practitioner.identifier` searches on `Claim` accept both the HPI CPN system and any of these registration
+systems. The `requestor` search on `Coverage` (Entitlements) accepts the HPI CPN system only.
 
 ### Special Authority identifiers
 

@@ -7,14 +7,15 @@ Parent: Coverage
 Id: sa-entitlement-coverage
 Title: "SA Entitlement Coverage"
 Description: """
-A Special Authority Entitlement (Approval), returned by Entitlement Enquiry (`GET [base]/Coverage?identifier=...` and
-`POST [base]/Coverage/_search`). Constructed from the current Entitlement record on every enquiry; it is **not** a
+A Special Authority Entitlement (Approval), returned by Search Entitlements
+(`POST [base]/Coverage/_search`). Constructed from the current Entitlement record on every enquiry; it is **not** a
 replay of the ClaimResponse returned at submission.
 
 * `identifier` carries the Approval Number; `period` the effective and expiry dates. A lifetime Approval carries a
   far-future expiry date - there is no sentinel value.
-* `beneficiary` is the patient to whom the Approval applies.
-* The Special Authority Approval status (ACTIVE, CANCELLED or REVOKED), approval type, originating Application Number,
+* `beneficiary` is the patient to whom the Approval applies, identified by NHI (`beneficiary.identifier`). The Patient
+  resource is not returned.
+* The Special Authority Approval status (ACTIVE, CANCELLED, REVOKED or CLOSED), approval type, originating Application Number,
   requestor (prescriber), provider (pharmacy), form number and form version are carried in the `approval-detail`
   extension. `approval-detail.status` is authoritative.
 * Coverage is carried in `approval-coverage` only for NPPA and panel Approvals.
@@ -22,7 +23,7 @@ replay of the ClaimResponse returned at submission.
   supported. When `version-state=ALL` returns several versions, each is a distinct Coverage and recency is carried on
   `meta.lastUpdated` (when the Approval version was created).
 * `status` and `payor` are mandatory in FHIR R4. `status` is derived from `approval-detail.status` (ACTIVE is `active`;
-  CANCELLED and REVOKED are `cancelled`). `payor` is display-only.
+  CANCELLED, REVOKED and CLOSED are `cancelled`). `payor` is display-only.
 """
 * ^status = #draft
 * obeys sa-ent-1
@@ -40,14 +41,14 @@ replay of the ClaimResponse returned at submission.
 * identifier.value 1..1
 * status MS
 * status ^short = "active | cancelled - derived from approval-detail.status"
-* status ^comment = "Mandatory in FHIR R4. ACTIVE is active; CANCELLED and REVOKED are cancelled (sa-ent-1). The Special Authority status, including the distinction between CANCELLED and REVOKED, is carried only in approval-detail.status."
+* status ^comment = "Mandatory in FHIR R4. ACTIVE is active; CANCELLED, REVOKED and CLOSED are cancelled (sa-ent-1). The Special Authority status, including the distinction between CANCELLED, REVOKED and CLOSED, is carried only in approval-detail.status."
 * type 0..0
 * policyHolder 0..0
 * subscriber 0..0
 * subscriberId 0..0
 * beneficiary MS
 * beneficiary only Reference(SAPatient)
-* beneficiary ^short = "The patient to whom the Approval applies"
+* beneficiary ^short = "The patient to whom the Approval applies - NHI identifier reference"
 * dependent 0..0
 * relationship 0..0
 * period 1..1 MS
@@ -57,7 +58,7 @@ replay of the ClaimResponse returned at submission.
 * payor 1..1 MS
 * payor.reference 0..0
 * payor.display 1..1
-* payor ^short = "Mandatory in FHIR R4 - display only, e.g. Health New Zealand | Te Whatu Ora"
+* payor ^short = "The funder. Mandatory in FHIR R4 - display only, e.g. Pharmac"
 * class 0..0
 * order 0..0
 * network 0..0

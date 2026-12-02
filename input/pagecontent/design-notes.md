@@ -63,9 +63,9 @@ an Application, the second the Approval as it stands now. Both carry the same Ap
 
 | Element | Approach |
 |---|---|
-| `Coverage.status` (1..1) | Derived from `approval-detail.status`: ACTIVE is `active`; CANCELLED and REVOKED are `cancelled` (invariant `sa-ent-1`). `approval-detail.status` is authoritative. |
-| `Coverage.payor` (1..\*) | One entry, `display` only, e.g. "Health New Zealand \| Te Whatu Ora" |
-| `Coverage.beneficiary` (1..1) | The patient |
+| `Coverage.status` (1..1) | Derived from `approval-detail.status`: ACTIVE is `active`; CANCELLED, REVOKED and CLOSED are `cancelled` (invariant `sa-ent-1`). `approval-detail.status` is authoritative. |
+| `Coverage.payor` (1..\*) | One entry naming the funder, `display` only, e.g. "Pharmac" |
+| `Coverage.beneficiary` (1..1) | The patient, as an NHI identifier reference |
 {:.grid}
 
 Coverage has no element for the prescriber or the pharmacy, so both are carried as identifiers in `approval-detail`.

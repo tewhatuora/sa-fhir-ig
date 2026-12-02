@@ -12,17 +12,25 @@ resulting Entitlement from the approval as it stands now, including any later ca
 |---|---|
 | `identifier` | Approval Number |
 | `period.start` / `.end` | Effective and expiry dates. A lifetime Approval has a far-future expiry date; there is no sentinel value. |
-| `beneficiary` | The patient (resolved from the NHI) |
+| `beneficiary` | The patient, identified by NHI (`beneficiary.identifier`). The Patient resource is not returned. |
 | `meta.lastUpdated` | When this Entitlement version was created |
-| [approval-detail](StructureDefinition-approval-detail.html) | Approval type, **status** (ACTIVE / CANCELLED / REVOKED), originating Application Number, requestor (prescriber HPI CPN), provider (pharmacy), form number and version |
+| [approval-detail](StructureDefinition-approval-detail.html) | Approval type, **status** (ACTIVE / CANCELLED / REVOKED / CLOSED), originating Application Number, requestor (prescriber HPI CPN), provider (pharmacy), form number and version |
 | [approval-coverage](StructureDefinition-approval-coverage.html) | Coverage - **only** for NPPA and panel Approvals |
 | `status` | `active` or `cancelled`, derived from `approval-detail.status`. Mandatory in FHIR R4. |
 | `payor` | Display only. Mandatory in FHIR R4. |
 {:.grid}
 
 **Status.** `Coverage.status` is bound to the financial resource status value set and cannot express the Special
-Authority statuses. It is populated as `active` for ACTIVE and `cancelled` for CANCELLED and REVOKED, but
-`approval-detail.status` is authoritative: read it to tell a cancelled Approval from a revoked one.
+Authority statuses. It is populated as `active` for ACTIVE and `cancelled` for CANCELLED, REVOKED and CLOSED,
+but `approval-detail.status` is authoritative: read it to tell these apart.
+
+| Status | Meaning |
+|---|---|
+| `ACTIVE` | The Approval is in force. |
+| `CANCELLED` | The expiry date has been brought forward. The Approval remains valid between its effective date and the new expiry date. |
+| `REVOKED` | The Approval is treated as never having been in force. |
+| `CLOSED` | The Approval has been closed, for example following the death of the patient. |
+{:.grid}
 
 **Coverage.** A standard CHEM/RISK Approval's coverage is derivable from `approval-detail.formNumber` and `formVersion`
 against the schedule, so it is not returned. NPPA and panel Approvals have no schedule form, so their coverage is carried
@@ -33,12 +41,6 @@ ClaimResponse returned at submission, because cancellation, revocation and updat
 
 Examples: [CHEM Entitlement](Coverage-sa-example-entitlement-chem.html),
 [NPPA Entitlement with coverage and provider](Coverage-sa-example-entitlement-nppa.html).
-
-### Retrieve an Entitlement
-
-```
-GET [base]/Coverage?identifier=https://fhir-ig.digital.health.nz/special-authority/ns/approval-number|{approvalNumber}
-```
 
 ### Search Entitlements
 
@@ -60,7 +62,6 @@ patient.identifier=https://standards.digital.health.nz/ns/nhi-id|{nhi}
 | Approval Number | `identifier` | `identifier=https://fhir-ig.digital.health.nz/special-authority/ns/approval-number\|26SA0004567` |
 | NHI | `patient.identifier` | `patient.identifier=https://standards.digital.health.nz/ns/nhi-id\|ZZZ0016` |
 | Prescriber by CPN | [requestor](SearchParameter-coverage-requestor.html) | `requestor=https://standards.digital.health.nz/ns/hpi-person-id\|99ZZZZ` |
-| Prescriber by registration | [requestor](SearchParameter-coverage-requestor.html) | `requestor=https://standards.digital.health.nz/ns/medical-council-id\|12345` |
 | Pharmacy | [provider](SearchParameter-coverage-provider.html) | `provider=https://fhir-ig.digital.health.nz/special-authority/ns/pharmacy-claimant-number\|1234` |
 | Approval status | [approval-status](SearchParameter-approval-status.html) | `approval-status=ACTIVE` |
 | Valid on date | [period](SearchParameter-coverage-period.html) | `period=2026-09-18` |
@@ -73,14 +74,43 @@ Rules:
 * A search SHALL supply at least one identifying criterion: the Approval Number (`identifier`), the NHI
   (`patient.identifier`), a prescriber identifier (`requestor`) or a pharmacy identifier (`provider`). The other filters
   narrow a result set rather than define one. A search supplying none of these is rejected.
-* Identifier searches SHALL be system-qualified. Use `ACTIVE`, `CANCELLED` or `REVOKED` for `approval-status`, and
+* Identifier searches SHALL be system-qualified. Use `ACTIVE`, `CANCELLED`, `REVOKED` or `CLOSED` for `approval-status`, and
   `LATEST`, `PREVIOUS` or `ALL` for `version-state`.
 * `period` and `period-end` are **mutually exclusive**. Supplying both is rejected.
 * `period` matches Entitlements whose `period` **contains** the date. FHIR R4 defines no such search parameter on
   `Coverage`, which is why it is a custom parameter.
-* A registration identifier is a search input only. Entitlements are held against the prescriber's HPI CPN, so the API
-  resolves the registration identifier to a CPN first. If the registration resolves to no practitioner, an empty search
-  result is returned. If the lookup cannot be completed, an error is returned rather than an empty result.
+* `requestor` accepts the prescriber's **HPI CPN only** (`https://standards.digital.health.nz/ns/hpi-person-id`).
+  Entitlements are held against the CPN; a search by registration identifier is not supported and is rejected.
+
+### Paging
+
+Search results are paged. Supply the paging parameters in the same `POST [base]/Coverage/_search` body as the search
+criteria:
+
+| Parameter | Meaning |
+|---|---|
+| `_count` | Page size. Default 20, maximum 100. |
+| `page` | The page to return, starting at 1. Default 1. |
+{:.grid}
+
+```
+POST [base]/Coverage/_search
+Content-Type: application/x-www-form-urlencoded
+Accept: application/fhir+json
+
+patient.identifier=https://standards.digital.health.nz/ns/nhi-id|{nhi}
+&version-state=ALL
+&_count=20
+&page=2
+```
+
+* The `searchset` Bundle always carries `total`: the number of matching Entitlements across all pages.
+* The Bundle has a `self` link only. There are **no** `next` or `previous` links: to get the next page, repeat the same
+  search with `page` incremented, until `page` &times; `_count` &ge; `total`.
+* A `page` beyond the last page returns an empty Bundle with `total` populated.
+* Results are ordered by `meta.lastUpdated`, most recent first. `_sort` is not supported.
+* Pages are calculated when each request is made. If Entitlements change between requests, a result may appear on more
+  than one page or be missed.
 
 ### Entitlement versions
 
@@ -98,10 +128,11 @@ Each example is the form-encoded body of `POST [base]/Coverage/_search`.
 
 | Purpose | Search body |
 |---|---|
+| An Entitlement by Approval Number | `identifier={approval-number-system}\|{approvalNumber}` |
 | All (current and historical) Entitlements for a patient | `patient.identifier={nhi-system}\|{nhi}&version-state=ALL` |
 | Current Entitlements for a patient valid today | `patient.identifier={nhi-system}\|{nhi}&period=2026-11-30` |
 | Current Entitlements for a pharmacy | `provider={claimant-number-system}\|{providerId}` |
 | Current Entitlements by prescriber | `requestor={hpi-cpn-system}\|{cpn}` |
 | All Entitlements by prescriber | `requestor={hpi-cpn-system}\|{cpn}&version-state=ALL` |
-| Active Entitlements expiring this quarter, by registration | `requestor={registration-system}\|{number}&period-end=ge2026-10-01&period-end=le2026-12-31&approval-status=ACTIVE` |
+| Active Entitlements expiring this quarter, by prescriber | `requestor={hpi-cpn-system}\|{cpn}&period-end=ge2026-10-01&period-end=le2026-12-31&approval-status=ACTIVE` |
 {:.grid}
