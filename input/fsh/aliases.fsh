@@ -29,3 +29,4 @@ Alias: $SA-ApplicationNumber = https://fhir-ig.digital.health.nz/special-authori
 Alias: $SA-ApprovalNumber = https://fhir-ig.digital.health.nz/special-authority/ns/approval-number
 Alias: $SA-ClaimantNumber = https://fhir-ig.digital.health.nz/special-authority/ns/pharmacy-claimant-number
 Alias: $SA-Pharmacode = https://fhir-ig.digital.health.nz/special-authority/ns/pharmacode
+Alias: $SA-PtdsPrescriptionId = https://fhir-ig.digital.health.nz/special-authority/ns/ptds-prescription-id

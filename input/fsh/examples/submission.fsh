@@ -113,3 +113,35 @@ Description: "An NPPA Application. It is not assessed against a form, so it has 
 * item[0].sequence = 1
 * item[0].productOrService.coding[ctpp] = $NZMT#50002411000117100 "Myleran 2 mg tablet: film-coated, 100 tablets, bottle"
 * item[0].productOrService.coding[pharmacode] = $SA-Pharmacode#2000001 "Example medicine 10 mg tablet, 30"
+* supportingInfo[comment].sequence = 1
+* supportingInfo[comment].category = SASupportingInfoCategoryCS#comment
+* supportingInfo[comment].valueString = "Patient has exhausted funded alternatives and requires the named pharmaceutical due to exceptional clinical circumstances."
+
+Instance: sa-example-claim-risk
+InstanceOf: SAClaim
+Usage: #example
+Title: "Example RISK Application"
+Description: "A RISK Application. It is not assessed against a form, so it has no QuestionnaireResponse. It identifies the requested pharmaceutical, the requested period, the nominated pharmacy, the related prescription and the reason for the Application."
+* status = #active
+* type = $claim-type#pharmacy
+* subType = SAApprovalTypeCS#RISK "Risk"
+* extension[requestedPeriod].valuePeriod.start = "2026-11-04"
+* extension[requestedPeriod].valuePeriod.end = "2026-12-03"
+* extension[nominatedPharmacy].valueIdentifier.system = $SA-ClaimantNumber
+* extension[nominatedPharmacy].valueIdentifier.value = "1234"
+* use = #preauthorization
+* patient = Reference(sa-example-patient)
+* created = "2026-11-04T10:15:00+13:00"
+* provider = Reference(sa-example-applicant)
+* priority = $processpriority#normal
+* prescription.type = "MedicationRequest"
+* prescription.identifier.system = $SA-PtdsPrescriptionId
+* prescription.identifier.value = "123456789"
+* supportingInfo[applicationReason].sequence = 1
+* supportingInfo[applicationReason].category = SASupportingInfoCategoryCS#application-reason
+* supportingInfo[applicationReason].valueString = "Patient was discharged from hospital on the named pharmaceutical and the prescriber's Special Authority Application is still being processed. Approval is needed so the patient can continue treatment without interruption."
+* insurance[0].sequence = 1
+* insurance[0].focal = true
+* insurance[0].coverage.display = "Pharmaceutical Schedule"
+* item[0].sequence = 1
+* item[0].productOrService.coding[pharmacode] = $SA-Pharmacode#2000001 "Example medicine 10 mg tablet, 30"

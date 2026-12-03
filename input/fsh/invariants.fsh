@@ -63,9 +63,9 @@ Severity: #error
 Expression: "subType.exists() or supportingInfo.where(category.coding.where(system = 'https://fhir-ig.digital.health.nz/special-authority/CodeSystem/sa-supporting-info-category' and code = 'questionnaire-response').exists()).exists()"
 
 Invariant: sa-claim-2
-Description: "A non-standard Application - one that requests pharmaceuticals (item) or a requested-period - SHALL identify its pre-approval type in subType."
+Description: "A non-standard Application - one that supplies item, requested-period, prescription, or an application-reason, comment or exemption supportingInfo entry - SHALL identify its pre-approval type in subType."
 Severity: #error
-Expression: "(item.exists() or extension('https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/requested-period').exists()) implies subType.exists()"
+Expression: "(item.exists() or extension('https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/requested-period').exists() or prescription.exists() or supportingInfo.where(category.coding.where(system = 'https://fhir-ig.digital.health.nz/special-authority/CodeSystem/sa-supporting-info-category' and (code = 'application-reason' or code = 'comment' or code = 'exemption')).exists()).exists()) implies subType.exists()"
 
 Invariant: sa-appstatus-1
 Description: "An outcome is present if, and only if, status is DONE."

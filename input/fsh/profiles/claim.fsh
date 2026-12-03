@@ -75,7 +75,15 @@ a `Claim` with `use = preauthorization`. Submitted inside an SA Submission Bundl
 * priority = $processpriority#normal
 * fundsReserve 0..0
 * related 0..0
-* prescription 0..0
+* prescription 0..1 MS
+* prescription ^short = "The prescription a RISK Application relates to - identifier only"
+* prescription ^comment = "Supplied as a logical (identifier-only) reference: type MedicationRequest, with identifier.system identifying the prescription identifier type (e.g. the SA PTDS Prescription Id naming system) and identifier.value the prescription id. The prescription itself is not included in the Bundle."
+* prescription.reference 0..0
+* prescription.type 1..1
+* prescription.type = "MedicationRequest"
+* prescription.identifier 1..1 MS
+* prescription.identifier.system 1..1
+* prescription.identifier.value 1..1
 * originalPrescription 0..0
 * payee 0..0
 * referral 0..0
@@ -91,6 +99,26 @@ a `Claim` with `use = preauthorization`. Submitted inside an SA Submission Bundl
 * supportingInfo[questionnaireResponse].category = SASupportingInfoCategoryCS#questionnaire-response
 * supportingInfo[questionnaireResponse].value[x] 1..1 MS
 * supportingInfo[questionnaireResponse].value[x] only Reference(SAQuestionnaireResponse)
+* supportingInfo contains
+    applicationReason 0..1 MS and
+    comment 0..1 MS and
+    exemption 0..1 MS
+* supportingInfo[applicationReason] ^short = "Why a non-standard Application is being made, e.g. a RISK Application"
+* supportingInfo[applicationReason].category = SASupportingInfoCategoryCS#application-reason
+* supportingInfo[applicationReason].code 0..0
+* supportingInfo[applicationReason].value[x] 1..1 MS
+* supportingInfo[applicationReason].value[x] only string
+* supportingInfo[comment] ^short = "Free-text comment, e.g. clinical justification for an NPPA Application"
+* supportingInfo[comment].category = SASupportingInfoCategoryCS#comment
+* supportingInfo[comment].code 0..0
+* supportingInfo[comment].value[x] 1..1 MS
+* supportingInfo[comment].value[x] only string
+* supportingInfo[exemption] ^short = "The exemption applied for - type in code, optional reason in valueString"
+* supportingInfo[exemption].category = SASupportingInfoCategoryCS#exemption
+* supportingInfo[exemption].code 1..1 MS
+* supportingInfo[exemption].code from SAExemptionTypeVS (required)
+* supportingInfo[exemption].value[x] 0..1 MS
+* supportingInfo[exemption].value[x] only string
 * diagnosis 0..0
 * procedure 0..0
 * insurance 1..1

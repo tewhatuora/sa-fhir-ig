@@ -41,3 +41,10 @@ Usage: #definition
 Title: "SA Pharmacode"
 * insert SANamingSystem(SAPharmacode, codesystem, https://fhir-ig.digital.health.nz/special-authority/ns/pharmacode)
 * description = "Pharmac Pharmacode."
+
+Instance: sa-ptds-prescription-id
+InstanceOf: NamingSystem
+Usage: #definition
+Title: "SA PTDS Prescription Id"
+* insert SANamingSystem(SAPtdsPrescriptionId, identifier, https://fhir-ig.digital.health.nz/special-authority/ns/ptds-prescription-id)
+* description = "Identifier of a prescription as held in the Pharmaceutical Transaction Data Store. Used in Claim.prescription to identify the prescription a RISK Application relates to."

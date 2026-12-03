@@ -94,7 +94,7 @@ Description: "Type of Special Authority Approval. This code system is a fragment
 * insert SACodeSystem
 * ^content = #fragment
 * #CHEM "Chemical" "Standard Special Authority Approval derived from a Pharmaceutical Schedule form."
-* #RISK "Risk" "Special Authority Approval for a risk-managed pharmaceutical derived from a Pharmaceutical Schedule form."
+* #RISK "Risk" "Special Authority Approval for a risk-managed pharmaceutical."
 * #HOSP "Hospital" "Hospital Special Authority Approval."
 * #EXCP "Exceptional circumstances" "Exceptional circumstances (NPPA) Approval. No schedule form."
 * #TEMPLETON "Templeton" "Panel approval. No schedule form."
@@ -150,6 +150,26 @@ Title: "SA Claim Supporting Info Category"
 Description: "Categories of Claim.supportingInfo used on a Special Authority Application."
 * insert SACodeSystem
 * #questionnaire-response "Questionnaire response" "The QuestionnaireResponse carrying the clinical criteria and answers for the Application."
+* #application-reason "Application reason" "The reason a non-standard Application is being made, e.g. why a RISK Approval is needed."
+* #comment "Comment" "A free-text comment on the Application, e.g. the clinical justification for an NPPA Application."
+* #exemption "Exemption" "The exemption being applied for. The exemption type is carried in supportingInfo.code."
+
+// --- Exemption type --------------------------------------------------------
+
+CodeSystem: SAExemptionTypeCS
+Id: sa-exemption-type
+Title: "SA Exemption Type"
+Description: "Types of exemption that may be applied for on a non-standard Special Authority Application. This code system is a fragment; further exemption types may be added."
+* insert SACodeSystem
+* ^content = #fragment
+* #EB_BANDAGES "Epidermolysis bullosa bandages" "Exemption for bandages and dressings for patients with epidermolysis bullosa."
+
+ValueSet: SAExemptionTypeVS
+Id: sa-exemption-type
+Title: "SA Exemption Type"
+Description: "All SA exemption type codes."
+* insert SAValueSet
+* include codes from system SAExemptionTypeCS
 
 // --- Outcome codes (Error Code Catalogue) ----------------------------------
 

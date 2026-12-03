@@ -52,6 +52,21 @@ Example: [submission Bundle](Bundle-sa-example-submission-bundle.html).
   (`start`) and expiry date (`end`). It is supplied **only** for non-standard Applications whose period is set by the
   submitter, such as exemptions; standard Applications SHALL NOT supply it. Omit `end` for an Approval with no expiry.
   The approved dates are returned in the response and may differ from those requested.
+* Further `supportingInfo` entries carry information for non-standard Applications. Each is optional, may appear
+  once, and is identified by its `category`:
+
+  | Category | Content | Used for |
+  |---|---|---|
+  | `application-reason` | `valueString`: why the Application is being made | e.g. RISK Applications |
+  | `comment` | `valueString`: free-text comment | e.g. the clinical justification for an NPPA Application |
+  | `exemption` | `code`: the exemption type, from [SA Exemption Type](ValueSet-sa-exemption-type.html); `valueString`: an optional reason | Exemption Applications |
+  {:.grid}
+
+* `prescription` MAY identify the prescription a RISK Application relates to. It is an identifier-only reference
+  (`type` = `MedicationRequest`) whose `identifier.system` identifies the prescription identifier type, e.g.
+  [SA PTDS Prescription Id](NamingSystem-sa-ptds-prescription-id.html). The prescription itself is not included.
+* These elements, `item` and the `requested-period` extension are for non-standard Applications only, and SHALL be
+  accompanied by a `subType` (invariant `sa-claim-2`).
 * The [nominated-pharmacy](StructureDefinition-nominated-pharmacy.html) extension MAY identify the pharmacy nominated
   to dispense, by its pharmacy claimant number. Where the Application is approved, it is carried on the Entitlement as
   `approval-detail.provider`.
@@ -110,7 +125,7 @@ later schedule change silently altering the scope of an existing approval.
 
 For NPPA and panel approval Applications, where no form declares coverage, the requested pharmaceuticals are carried in
 `Claim.item.productOrService.coding`, identified by NZMT CTPP ID (`http://nzmt.org.nz`, preferred) and/or Pharmacode,
-with `display` populated for support purposes. See the [NPPA example](Claim-sa-example-claim-nppa.html).
+with `display` populated for support purposes. See the [NPPA example](Claim-sa-example-claim-nppa.html) and the [RISK example](Claim-sa-example-claim-risk.html).
 
 ### Submission context
 
