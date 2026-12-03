@@ -34,14 +34,17 @@ a `Claim` with `use = preauthorization`. Submitted inside an SA Submission Bundl
 * `insurance` is mandatory in FHIR R4 `Claim`. It carries a logical reference to the Pharmaceutical Schedule and has no
   other meaning (see Modelling Notes).
 """
+* obeys sa-claim-2
 * ^status = #draft
 * extension contains
     ApplicationType named applicationType 0..1 MS and
     RequestedPeriod named requestedPeriod 0..1 MS and
+    NominatedPharmacy named nominatedPharmacy 0..1 MS and
     SubmissionContext named submissionContext 0..1 MS and
     ApplicationStatus named applicationStatus 0..1 MS
 * extension[applicationType] ^short = "INITIAL | RENEWAL - optional; determined by the service when absent"
 * extension[requestedPeriod] ^short = "Requested effective and expiry dates - non-standard Applications only"
+* extension[nominatedPharmacy] ^short = "Pharmacy nominated to dispense - pharmacy claimant number"
 * extension[submissionContext] ^short = "Asserted source context - provenance only"
 * extension[applicationStatus] ^short = "Populated by the API on Application Enquiry. SHALL NOT be sent on submission."
 * identifier 0..1 MS
@@ -51,7 +54,10 @@ a `Claim` with `use = preauthorization`. Submitted inside an SA Submission Bundl
 * identifier.value 1..1
 * status = #active
 * type = $claim-type#pharmacy
-* subType 0..0
+* subType 0..1 MS
+* subType from SAApprovalTypeVS (required)
+* subType ^short = "Pre-approval type - non-standard Applications only, e.g. EXCP, HOSP, TEMPLETON"
+* subType ^comment = "Identifies the type of Approval requested for a non-standard Application, i.e. one that is not assessed against a Pharmaceutical Schedule form. Absent for standard Special Authority Applications, whose type is determined by the form. Required where the Application requests pharmaceuticals (item) or a requested-period (sa-claim-2)."
 * use = #preauthorization
 * patient MS
 * patient only Reference(SAPatient)

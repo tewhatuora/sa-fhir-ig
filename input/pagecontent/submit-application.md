@@ -36,11 +36,18 @@ Example: [submission Bundle](Bundle-sa-example-submission-bundle.html).
   initial application or a renewal from the patient's existing Approvals.
 * `insurance` is mandatory in FHIR R4 and is populated with a single logical reference whose display is
   `Pharmaceutical Schedule`. It carries no other meaning.
+* `subType` identifies the **pre-approval type** of a non-standard Application (one not assessed against a
+  Pharmaceutical Schedule form), from the [SA Approval Type](ValueSet-sa-approval-type.html) value set, e.g. `EXCP`
+  (NPPA), `TEMPLETON` (panel) or `HOSP`. It is absent for standard Special Authority Applications, whose type is
+  determined by the form. It SHALL be supplied when `item` or the `requested-period` extension is supplied.
 * `item` is supplied **only** for NPPA and panel approval Applications (see [Coverage](#coverage)).
 * The [requested-period](StructureDefinition-requested-period.html) extension carries the requested effective date
   (`start`) and expiry date (`end`). It is supplied **only** for non-standard Applications whose period is set by the
   submitter, such as exemptions; standard Applications SHALL NOT supply it. Omit `end` for an Approval with no expiry.
   The approved dates are returned in the response and may differ from those requested.
+* The [nominated-pharmacy](StructureDefinition-nominated-pharmacy.html) extension MAY identify the pharmacy nominated
+  to dispense, by its pharmacy claimant number. Where the Application is approved, it is carried on the Entitlement as
+  `approval-detail.provider`.
 
 ### Clinical criteria and answers (QuestionnaireResponse)
 

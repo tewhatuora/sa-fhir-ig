@@ -57,6 +57,11 @@ Description: "A requested pharmaceutical SHALL be identified by a CTPP ID or a P
 Severity: #error
 Expression: "productOrService.coding.where(system = 'http://nzmt.org.nz' or system = 'https://fhir-ig.digital.health.nz/special-authority/ns/pharmacode').exists()"
 
+Invariant: sa-claim-2
+Description: "A non-standard Application - one that requests pharmaceuticals (item) or a requested-period - SHALL identify its pre-approval type in subType."
+Severity: #error
+Expression: "(item.exists() or extension('https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/requested-period').exists()) implies subType.exists()"
+
 Invariant: sa-appstatus-1
 Description: "An outcome is present if, and only if, status is DONE."
 Severity: #error

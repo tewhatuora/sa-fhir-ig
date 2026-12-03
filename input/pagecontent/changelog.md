@@ -1,5 +1,6 @@
 | Date | Version | Change |
 |---|---|---|
+| 2026-12-03 | 0.3.2 | `Claim.subType` now carries the pre-approval type of a non-standard Application, from the [SA Approval Type](ValueSet-sa-approval-type.html) value set. Added the optional [nominated-pharmacy](StructureDefinition-nominated-pharmacy.html) extension on `Claim`, identifying the pharmacy nominated to dispense by its pharmacy claimant number. |
 | 2026-12-03 | 0.3.1 | Added the optional [requested-period](StructureDefinition-requested-period.html) extension on `Claim`, carrying the requested effective and expiry dates for non-standard Applications such as exemptions. |
 | 2026-12-02 | 0.3.0 | The optional `Organization` is removed from the [SA Submission Bundle](StructureDefinition-sa-submission-bundle.html). Added the optional [application-type](StructureDefinition-application-type.html) extension on `Claim` (`INITIAL` or `RENEWAL`). |
 | 2026-12-02 | 0.2.3 | Move Enquire Entitlement page to `enquire-entitlement.html` from `enquire-approval.html`. |

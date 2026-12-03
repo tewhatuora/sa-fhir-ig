@@ -99,6 +99,9 @@ Title: "Example NPPA Application with requested pharmaceutical"
 Description: "An NPPA Application. No form declares coverage, so the requested pharmaceutical is supplied in Claim.item."
 * status = #active
 * type = $claim-type#pharmacy
+* subType = SAApprovalTypeCS#EXCP "Exceptional circumstances"
+* extension[nominatedPharmacy].valueIdentifier.system = $SA-ClaimantNumber
+* extension[nominatedPharmacy].valueIdentifier.value = "1234"
 * use = #preauthorization
 * patient = Reference(sa-example-patient)
 * created = "2026-10-14T12:00:00+13:00"

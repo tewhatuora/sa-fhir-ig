@@ -31,6 +31,24 @@ Description: "Indicates the applicant is requesting a waiver. Treated as `false`
 
 // --- Claim extensions --------------------------------------------------------
 
+Extension: NominatedPharmacy
+Id: nominated-pharmacy
+Title: "Nominated Pharmacy"
+Description: """
+The pharmacy nominated to dispense under the requested Approval, identified by its pharmacy claimant number.
+
+Optional. Where the Application is approved, the same identifier is carried on the resulting Entitlement in
+`approval-detail.provider`, and can be searched with the `provider` search parameter on `Coverage`.
+"""
+* ^status = #draft
+* ^context[0].type = #element
+* ^context[0].expression = "Claim"
+* value[x] 1..1
+* value[x] only Identifier
+* valueIdentifier.system 1..1
+* valueIdentifier.system = $SA-ClaimantNumber (exactly)
+* valueIdentifier.value 1..1
+
 Extension: RequestedPeriod
 Id: requested-period
 Title: "Requested Period"
