@@ -37,6 +37,10 @@ Example: [submission Bundle](Bundle-sa-example-submission-bundle.html).
 * `insurance` is mandatory in FHIR R4 and is populated with a single logical reference whose display is
   `Pharmaceutical Schedule`. It carries no other meaning.
 * `item` is supplied **only** for NPPA and panel approval Applications (see [Coverage](#coverage)).
+* The [requested-period](StructureDefinition-requested-period.html) extension carries the requested effective date
+  (`start`) and expiry date (`end`). It is supplied **only** for non-standard Applications whose period is set by the
+  submitter, such as exemptions; standard Applications SHALL NOT supply it. Omit `end` for an Approval with no expiry.
+  The approved dates are returned in the response and may differ from those requested.
 
 ### Clinical criteria and answers (QuestionnaireResponse)
 

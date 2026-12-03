@@ -31,6 +31,28 @@ Description: "Indicates the applicant is requesting a waiver. Treated as `false`
 
 // --- Claim extensions --------------------------------------------------------
 
+Extension: RequestedPeriod
+Id: requested-period
+Title: "Requested Period"
+Description: """
+The period for which the Approval is requested: the effective date (`start`) and the expiry date (`end`).
+
+Supplied **only** for non-standard Applications whose period is set by the submitter, such as exemptions. Standard
+Special Authority Applications SHALL NOT supply it: their period is determined by the form on approval.
+
+`start` is required. `end` is omitted for an Approval with no expiry (a lifetime Approval). The dates actually approved
+are returned in `ClaimResponse.preAuthPeriod` and on the Entitlement (`Coverage.period`), and may differ from those
+requested.
+"""
+* ^status = #draft
+* ^context[0].type = #element
+* ^context[0].expression = "Claim"
+* value[x] 1..1
+* value[x] only Period
+* valuePeriod.start 1..1
+* valuePeriod.start ^short = "Requested effective date"
+* valuePeriod.end ^short = "Requested expiry date - omitted for a lifetime Approval"
+
 Extension: ApplicationType
 Id: application-type
 Title: "Application Type"

@@ -37,9 +37,11 @@ a `Claim` with `use = preauthorization`. Submitted inside an SA Submission Bundl
 * ^status = #draft
 * extension contains
     ApplicationType named applicationType 0..1 MS and
+    RequestedPeriod named requestedPeriod 0..1 MS and
     SubmissionContext named submissionContext 0..1 MS and
     ApplicationStatus named applicationStatus 0..1 MS
 * extension[applicationType] ^short = "INITIAL | RENEWAL - optional; determined by the service when absent"
+* extension[requestedPeriod] ^short = "Requested effective and expiry dates - non-standard Applications only"
 * extension[submissionContext] ^short = "Asserted source context - provenance only"
 * extension[applicationStatus] ^short = "Populated by the API on Application Enquiry. SHALL NOT be sent on submission."
 * identifier 0..1 MS

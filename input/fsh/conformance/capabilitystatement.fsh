@@ -12,14 +12,14 @@ Usage: #definition
 Title: "Special Authority FHIR API"
 
 // * url = "https://fhir-ig.digital.health.nz/special-authority/CapabilityStatement/SpecialAuthorityCapabilityStatement"
-* version = "0.3.0"
+* version = "0.3.1"
 * name = "SpecialAuthorityFHIRAPICapabilityStatement"
 * title = "Special Authority FHIR Server Capability Statement"
 * description = "Health NZ | Te Whatu Ora Special Authority FHIR API"
 * status = #draft
 * experimental = false
 * kind = #instance
-* date = "2026-12-02"
+* date = "2026-12-03"
 * publisher = "Health New Zealand | Te Whatu Ora"
 * contact[+].name = "Health New Zealand | Te Whatu Ora"
 * contact[=].telecom[+].system = #url

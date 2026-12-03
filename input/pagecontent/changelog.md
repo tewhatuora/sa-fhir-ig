@@ -1,5 +1,6 @@
 | Date | Version | Change |
 |---|---|---|
+| 2026-12-03 | 0.3.1 | Added the optional [requested-period](StructureDefinition-requested-period.html) extension on `Claim`, carrying the requested effective and expiry dates for non-standard Applications such as exemptions. |
 | 2026-12-02 | 0.3.0 | The optional `Organization` is removed from the [SA Submission Bundle](StructureDefinition-sa-submission-bundle.html). Added the optional [application-type](StructureDefinition-application-type.html) extension on `Claim` (`INITIAL` or `RENEWAL`). |
 | 2026-12-02 | 0.2.3 | Move Enquire Entitlement page to `enquire-entitlement.html` from `enquire-approval.html`. |
 | 2026-12-02 | 0.2.2 | Update Entitlement Enquiry to improve documentation. |
