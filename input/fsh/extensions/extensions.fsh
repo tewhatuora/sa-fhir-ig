@@ -106,7 +106,8 @@ on the focal `Claim`. See Modelling Notes.
     sourceSystemId 0..1 MS and
     sourceSystemVendor 0..1 MS and
     sourceSubmittedAt 0..1 MS and
-    submittingUserName 0..1 MS
+    submittingUserName 0..1 MS and
+    clientReference 0..1 MS
 * extension[practiceId] ^short = "Practice Id"
 * extension[practiceId].value[x] only string
 * extension[workstationId] ^short = "PMS workstation / PC Id"
@@ -119,6 +120,9 @@ on the focal `Claim`. See Modelling Notes.
 * extension[sourceSubmittedAt].value[x] only dateTime
 * extension[submittingUserName] ^short = "PMS login user name - not an authenticated identity"
 * extension[submittingUserName].value[x] only string
+* extension[clientReference] ^short = "Submitter's own reference - for Applications without a QuestionnaireResponse"
+* extension[clientReference] ^definition = "The submitter's own reference for the Application, used for support and duplicate investigation. For a standard Application it is carried in QuestionnaireResponse.identifier instead; supply it here only for an Application that has no QuestionnaireResponse."
+* extension[clientReference].value[x] only string
 
 // --- ClaimResponse extensions ------------------------------------------------
 

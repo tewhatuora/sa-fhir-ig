@@ -96,7 +96,7 @@ Instance: sa-example-claim-nppa
 InstanceOf: SAClaim
 Usage: #example
 Title: "Example NPPA Application with requested pharmaceutical"
-Description: "An NPPA Application. No form declares coverage, so the requested pharmaceutical is supplied in Claim.item."
+Description: "An NPPA Application. It is not assessed against a form, so it has no QuestionnaireResponse, and the requested pharmaceutical is supplied in Claim.item."
 * status = #active
 * type = $claim-type#pharmacy
 * subType = SAApprovalTypeCS#EXCP "Exceptional circumstances"
@@ -107,9 +107,6 @@ Description: "An NPPA Application. No form declares coverage, so the requested p
 * created = "2026-10-14T12:00:00+13:00"
 * provider = Reference(sa-example-applicant)
 * priority = $processpriority#normal
-* supportingInfo[questionnaireResponse].sequence = 1
-* supportingInfo[questionnaireResponse].category = SASupportingInfoCategoryCS#questionnaire-response
-* supportingInfo[questionnaireResponse].valueReference = Reference(sa-example-qr)
 * insurance[0].sequence = 1
 * insurance[0].focal = true
 * insurance[0].coverage.display = "Pharmaceutical Schedule"

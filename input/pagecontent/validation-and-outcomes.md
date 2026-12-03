@@ -9,7 +9,7 @@ Applications.
 |---|---|
 | Token validity, scopes and client identity; search minimum criteria | Form number and version resolve to a form in the Pharmaceutical Schedule |
 | Well formed FHIR and conformance to the SA profiles | Every `criterionIdentifier` exists in that exact form version, with no duplicates |
-| Presence of the QuestionnaireResponse and mandatory referenced resources | Answer datatypes match the criterion types in the form |
+| Presence of the mandatory referenced resources, including the QuestionnaireResponse for a standard Application | Answer datatypes match the criterion types in the form |
 | Form canonical present, well formed and version-pinned | NHI is well formed and resolves |
 | Answer datatypes are boolean or string | Practitioner registration is valid and in scope of practice |
 | Payload CPN, where present, agrees with the token | Prior approval state, eligibility and clinical criteria |

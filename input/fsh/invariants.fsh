@@ -57,6 +57,11 @@ Description: "A requested pharmaceutical SHALL be identified by a CTPP ID or a P
 Severity: #error
 Expression: "productOrService.coding.where(system = 'http://nzmt.org.nz' or system = 'https://fhir-ig.digital.health.nz/special-authority/ns/pharmacode').exists()"
 
+Invariant: sa-claim-3
+Description: "A standard Application (one with no subType) SHALL reference a QuestionnaireResponse in supportingInfo."
+Severity: #error
+Expression: "subType.exists() or supportingInfo.where(category.coding.where(system = 'https://fhir-ig.digital.health.nz/special-authority/CodeSystem/sa-supporting-info-category' and code = 'questionnaire-response').exists()).exists()"
+
 Invariant: sa-claim-2
 Description: "A non-standard Application - one that requests pharmaceuticals (item) or a requested-period - SHALL identify its pre-approval type in subType."
 Severity: #error

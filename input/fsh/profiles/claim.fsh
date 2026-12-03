@@ -23,18 +23,21 @@ Description: """
 A Special Authority Application: a request for authorisation of funded pharmaceuticals in advance of their supply, i.e.
 a `Claim` with `use = preauthorization`. Submitted inside an SA Submission Bundle to `Claim/$submit`.
 
-* The clinical criteria and answers are carried by the `QuestionnaireResponse` referenced from `supportingInfo`.
-* `provider` references the Applicant - the same `Practitioner` as `QuestionnaireResponse.author`. FHIR R4 `Claim` has
+* For a standard Special Authority Application, the clinical criteria and answers are carried by the
+  `QuestionnaireResponse` referenced from `supportingInfo`. A non-standard Application (identified by `subType`), which
+  is not assessed against a Pharmaceutical Schedule form, has no `QuestionnaireResponse` (invariant `sa-claim-3`).
+* `provider` references the Applicant - the same `Practitioner` as `QuestionnaireResponse.author`, where there is one. FHIR R4 `Claim` has
   no `requestor` element; the custom `requestor` search parameter evaluates `Claim.provider`, so
   `requestor:Practitioner.identifier` searches and `_include=Claim:requestor` resolve to the Applicant.
 * `identifier` carries the **Application Number only**. It is absent on submission and is populated by the API.
-* `item` is used **only** for NPPA and panel approval Applications, where no form declares coverage. Standard Special
-  Authority Applications SHALL NOT supply `item`; coverage is derived from the resolved form at decision time.
+* `item` is used **only** for non-standard Applications that request specific pharmaceuticals (e.g. NPPA, RISK and
+  panel approval), where no form declares coverage. Standard Special Authority Applications SHALL NOT supply `item`;
+  coverage is derived from the resolved form at decision time.
 * Financial elements are constrained out. Monetary amounts are never present.
 * `insurance` is mandatory in FHIR R4 `Claim`. It carries a logical reference to the Pharmaceutical Schedule and has no
   other meaning (see Modelling Notes).
 """
-* obeys sa-claim-2
+* obeys sa-claim-2 and sa-claim-3
 * ^status = #draft
 * extension contains
     ApplicationType named applicationType 0..1 MS and
@@ -79,11 +82,12 @@ a `Claim` with `use = preauthorization`. Submitted inside an SA Submission Bundl
 * referral ^comment = "The referrer is carried by the referring-practitioner extension on the QuestionnaireResponse."
 * facility 0..0
 * careTeam 0..0
-* supportingInfo 1..* MS
+* supportingInfo 0..* MS
 * supportingInfo ^slicing.discriminator.type = #pattern
 * supportingInfo ^slicing.discriminator.path = "category"
 * supportingInfo ^slicing.rules = #open
-* supportingInfo contains questionnaireResponse 1..1 MS
+* supportingInfo contains questionnaireResponse 0..1 MS
+* supportingInfo[questionnaireResponse] ^short = "The QuestionnaireResponse - required for standard Applications (sa-claim-3)"
 * supportingInfo[questionnaireResponse].category = SASupportingInfoCategoryCS#questionnaire-response
 * supportingInfo[questionnaireResponse].value[x] 1..1 MS
 * supportingInfo[questionnaireResponse].value[x] only Reference(SAQuestionnaireResponse)
@@ -102,7 +106,7 @@ a `Claim` with `use = preauthorization`. Submitted inside an SA Submission Bundl
 * insurance.claimResponse 0..0
 * accident 0..0
 * item MS
-* item ^short = "Requested pharmaceuticals - NPPA and panel approval Applications only"
+* item ^short = "Requested pharmaceuticals - non-standard Applications only (e.g. NPPA, RISK, panel)"
 * item obeys sa-claim-1
 * item.careTeamSequence 0..0
 * item.diagnosisSequence 0..0

@@ -12,15 +12,15 @@ in `Parameters`):
 ```
 Bundle (collection)
 ├── Claim                    use = preauthorization
-├── QuestionnaireResponse    referenced from Claim.supportingInfo
+├── QuestionnaireResponse    referenced from Claim.supportingInfo (standard Applications only)
 ├── Patient                  NHI identifier
 ├── Practitioner             Applicant
 └── Practitioner             Referrer (optional)
 ```
 
 `$submit` is used rather than a plain `POST /Claim` because the unit of submission is the Bundle. A Special Authority
-Application is only meaningful with its questionnaire, patient and practitioner context, and these are accepted or
-rejected atomically. All references between entries SHALL resolve within the Bundle.
+Application is only meaningful with its patient and practitioner context (and, for a standard Application, its
+questionnaire), and these are accepted or rejected atomically. All references between entries SHALL resolve within the Bundle.
 
 Example: [submission Bundle](Bundle-sa-example-submission-bundle.html).
 
@@ -28,8 +28,14 @@ Example: [submission Bundle](Bundle-sa-example-submission-bundle.html).
 
 * `use` is `preauthorization`, `type` is `pharmacy`, `status` is `active`, `priority` is `normal`.
 * `patient` references the SA Patient.
-* `provider` references the **Applicant** - the same Practitioner as `QuestionnaireResponse.author`.
-* `supportingInfo` contains exactly one entry with category `questionnaire-response` referencing the QuestionnaireResponse.
+* `provider` references the **Applicant** - the same Practitioner as `QuestionnaireResponse.author`, where there is one.
+* For a **standard** Application, `supportingInfo` contains exactly one entry with category `questionnaire-response`
+  referencing the QuestionnaireResponse. A **non-standard** Application (one with a `subType`) is not assessed against a
+  form and has no QuestionnaireResponse. For a non-standard Application:
+  * the application date is the date part of `Claim.created`;
+  * the submitter's own reference, if any, is carried in `clientReference` on the
+    [submission-context](StructureDefinition-submission-context.html) extension;
+  * a waiver cannot be requested, and there is no referrer.
 * `identifier` is **absent** on submission. The Application Number is allocated by the service.
 * The [application-type](StructureDefinition-application-type.html) extension MAY be supplied with `INITIAL` or
   `RENEWAL`. Any other value is rejected. Where it is absent, the service determines whether the Application is an
@@ -40,7 +46,8 @@ Example: [submission Bundle](Bundle-sa-example-submission-bundle.html).
   Pharmaceutical Schedule form), from the [SA Approval Type](ValueSet-sa-approval-type.html) value set, e.g. `EXCP`
   (NPPA), `TEMPLETON` (panel) or `HOSP`. It is absent for standard Special Authority Applications, whose type is
   determined by the form. It SHALL be supplied when `item` or the `requested-period` extension is supplied.
-* `item` is supplied **only** for NPPA and panel approval Applications (see [Coverage](#coverage)).
+* `item` is supplied **only** for non-standard Applications that request specific pharmaceuticals, such as NPPA, RISK and
+  panel approval Applications (see [Coverage](#coverage)).
 * The [requested-period](StructureDefinition-requested-period.html) extension carries the requested effective date
   (`start`) and expiry date (`end`). It is supplied **only** for non-standard Applications whose period is set by the
   submitter, such as exemptions; standard Applications SHALL NOT supply it. Omit `end` for an Approval with no expiry.
@@ -50,6 +57,9 @@ Example: [submission Bundle](Bundle-sa-example-submission-bundle.html).
   `approval-detail.provider`.
 
 ### Clinical criteria and answers (QuestionnaireResponse)
+
+Standard Applications only.
+
 
 * `questionnaire` identifies the form and its version as `{form canonical}|{form version}`. See
   [Form and Criterion Identity](form-identity.html). FHIR-native clients **SHALL** version-pin this canonical.
