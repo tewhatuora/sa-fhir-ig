@@ -40,14 +40,8 @@ a `Claim` with `use = preauthorization`. Submitted inside an SA Submission Bundl
 * obeys sa-claim-2 and sa-claim-3
 * ^status = #draft
 * extension contains
-    ApplicationType named applicationType 0..1 MS and
-    RequestedPeriod named requestedPeriod 0..1 MS and
-    NominatedPharmacy named nominatedPharmacy 0..1 MS and
     SubmissionContext named submissionContext 0..1 MS and
     ApplicationStatus named applicationStatus 0..1 MS
-* extension[applicationType] ^short = "INITIAL | RENEWAL - optional; determined by the service when absent"
-* extension[requestedPeriod] ^short = "Requested effective and expiry dates - non-standard Applications only"
-* extension[nominatedPharmacy] ^short = "Pharmacy nominated to dispense - pharmacy claimant number"
 * extension[submissionContext] ^short = "Asserted source context - provenance only"
 * extension[applicationStatus] ^short = "Populated by the API on Application Enquiry. SHALL NOT be sent on submission."
 * identifier 0..1 MS
@@ -60,11 +54,17 @@ a `Claim` with `use = preauthorization`. Submitted inside an SA Submission Bundl
 * subType 0..1 MS
 * subType from SAApprovalTypeVS (required)
 * subType ^short = "Pre-approval type - non-standard Applications only, e.g. EXCP, HOSP, TEMPLETON"
-* subType ^comment = "Identifies the type of Approval requested for a non-standard Application, i.e. one that is not assessed against a Pharmaceutical Schedule form. Absent for standard Special Authority Applications, whose type is determined by the form. Required where the Application requests pharmaceuticals (item) or a requested-period (sa-claim-2)."
+* subType ^comment = "Identifies the type of Approval requested for a non-standard Application, i.e. one that is not assessed against a Pharmaceutical Schedule form. Absent for standard Special Authority Applications, whose type is determined by the form. Required where the Application requests pharmaceuticals (item) or a billablePeriod (sa-claim-2)."
 * use = #preauthorization
 * patient MS
 * patient only Reference(SAPatient)
-* billablePeriod 0..0
+* billablePeriod 0..1 MS
+* billablePeriod ^short = "Requested effective (start) and expiry (end) dates - non-standard Applications only"
+* billablePeriod ^comment = "The period for which the Approval is requested. Supplied only for non-standard Applications whose period is set by the submitter, such as exemptions; standard Applications SHALL NOT supply it, as their period is determined by the form on approval. start is required; end is omitted for an Approval with no expiry (a lifetime Approval). The approved dates are returned in ClaimResponse.preAuthPeriod and on the Entitlement (Coverage.period), and may differ from those requested."
+* billablePeriod.start 1..1 MS
+* billablePeriod.start ^short = "Requested effective date"
+* billablePeriod.end MS
+* billablePeriod.end ^short = "Requested expiry date - omitted for a lifetime Approval"
 * created MS
 * enterer 0..0
 * insurer 0..0
@@ -89,7 +89,27 @@ a `Claim` with `use = preauthorization`. Submitted inside an SA Submission Bundl
 * referral 0..0
 * referral ^comment = "The referrer is carried by the referring-practitioner extension on the QuestionnaireResponse."
 * facility 0..0
-* careTeam 0..0
+* careTeam 0..1 MS
+* careTeam ^short = "The pharmacy nominated to dispense - identified by pharmacy claimant number"
+* careTeam ^comment = "Optional. Identifies the pharmacy nominated to dispense under the requested Approval. Where the Application is approved, the same identifier is carried on the resulting Entitlement in approval-detail.provider, and can be searched with the provider search parameter on Coverage."
+* careTeam.sequence = 1
+* careTeam.provider MS
+* careTeam.provider only Reference(Organization)
+* careTeam.provider ^short = "The nominated pharmacy - identifier only"
+* careTeam.provider ^comment = "Supplied as a logical (identifier-only) reference: type Organization, with a secondary identifier in the SA Pharmacy Claimant Number system. No Organization resource is included in the Bundle."
+* careTeam.provider.reference 0..0
+* careTeam.provider.type 1..1
+* careTeam.provider.type = "Organization"
+* careTeam.provider.identifier 1..1 MS
+* careTeam.provider.identifier.use 1..1
+* careTeam.provider.identifier.use = #secondary
+* careTeam.provider.identifier.system 1..1
+* careTeam.provider.identifier.system = $SA-ClaimantNumber (exactly)
+* careTeam.provider.identifier.value 1..1
+* careTeam.provider.identifier.value ^short = "Pharmacy claimant number"
+* careTeam.responsible 0..0
+* careTeam.role 0..0
+* careTeam.qualification 0..0
 * supportingInfo 0..* MS
 * supportingInfo ^slicing.discriminator.type = #pattern
 * supportingInfo ^slicing.discriminator.path = "category"
@@ -100,9 +120,15 @@ a `Claim` with `use = preauthorization`. Submitted inside an SA Submission Bundl
 * supportingInfo[questionnaireResponse].value[x] 1..1 MS
 * supportingInfo[questionnaireResponse].value[x] only Reference(SAQuestionnaireResponse)
 * supportingInfo contains
+    applicationType 0..1 MS and
     applicationReason 0..1 MS and
     comment 0..1 MS and
     exemption 0..1 MS
+* supportingInfo[applicationType] ^short = "INITIAL | RENEWAL - optional; determined by the service when absent"
+* supportingInfo[applicationType].category = SASupportingInfoCategoryCS#application-type
+* supportingInfo[applicationType].code 1..1 MS
+* supportingInfo[applicationType].code from SAApplicationTypeVS (required)
+* supportingInfo[applicationType].value[x] 0..0
 * supportingInfo[applicationReason] ^short = "Why a non-standard Application is being made, e.g. a RISK Application"
 * supportingInfo[applicationReason].category = SASupportingInfoCategoryCS#application-reason
 * supportingInfo[applicationReason].code 0..0

@@ -34,7 +34,7 @@ systems. The `requestor` search on `Coverage` (Entitlements) accepts the HPI CPN
 |---|---|---|
 | Application Number | [SA Application Number](NamingSystem-sa-application-number.html) | `Claim.identifier`, `ClaimResponse.request.identifier`, `approval-detail.applicationNumber` |
 | Approval Number | [SA Approval Number](NamingSystem-sa-approval-number.html) | `ClaimResponse.identifier`, `ClaimResponse.preAuthRef` (value only), `Coverage.identifier` |
-| Pharmacy claimant number | [SA Pharmacy Claimant Number](NamingSystem-sa-pharmacy-claimant-number.html) | `approval-detail.provider` |
+| Pharmacy claimant number | [SA Pharmacy Claimant Number](NamingSystem-sa-pharmacy-claimant-number.html) | `Claim.careTeam.provider.identifier` (use `secondary`), `approval-detail.provider` |
 | Pharmacode | [SA Pharmacode](NamingSystem-sa-pharmacode.html) | `Claim.item.productOrService.coding` (NPPA / panel only) |
 {:.grid}
 

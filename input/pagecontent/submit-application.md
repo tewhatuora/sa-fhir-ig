@@ -37,26 +37,28 @@ Example: [submission Bundle](Bundle-sa-example-submission-bundle.html).
     [submission-context](StructureDefinition-submission-context.html) extension;
   * a waiver cannot be requested, and there is no referrer.
 * `identifier` is **absent** on submission. The Application Number is allocated by the service.
-* The [application-type](StructureDefinition-application-type.html) extension MAY be supplied with `INITIAL` or
-  `RENEWAL`. Any other value is rejected. Where it is absent, the service determines whether the Application is an
-  initial application or a renewal from the patient's existing Approvals.
+* A `supportingInfo` entry with category `application-type` MAY be supplied, with `code` `INITIAL` or `RENEWAL` from
+  the [SA Application Type](ValueSet-sa-application-type.html) value set. Any other value is rejected. Where it is
+  absent, the service determines whether the Application is an initial application or a renewal from the patient's
+  existing Approvals.
 * `insurance` is mandatory in FHIR R4 and is populated with a single logical reference whose display is
   `Pharmaceutical Schedule`. It carries no other meaning.
 * `subType` identifies the **pre-approval type** of a non-standard Application (one not assessed against a
   Pharmaceutical Schedule form), from the [SA Approval Type](ValueSet-sa-approval-type.html) value set, e.g. `EXCP`
   (NPPA), `TEMPLETON` (panel) or `HOSP`. It is absent for standard Special Authority Applications, whose type is
-  determined by the form. It SHALL be supplied when `item` or the `requested-period` extension is supplied.
+  determined by the form. It SHALL be supplied when `item` or `billablePeriod` is supplied.
 * `item` is supplied **only** for non-standard Applications that request specific pharmaceuticals, such as NPPA, RISK and
   panel approval Applications (see [Coverage](#coverage)).
-* The [requested-period](StructureDefinition-requested-period.html) extension carries the requested effective date
-  (`start`) and expiry date (`end`). It is supplied **only** for non-standard Applications whose period is set by the
-  submitter, such as exemptions; standard Applications SHALL NOT supply it. Omit `end` for an Approval with no expiry.
-  The approved dates are returned in the response and may differ from those requested.
-* Further `supportingInfo` entries carry information for non-standard Applications. Each is optional, may appear
-  once, and is identified by its `category`:
+* `billablePeriod` carries the requested effective date (`start`) and expiry date (`end`). It is supplied **only** for
+  non-standard Applications whose period is set by the submitter, such as exemptions; standard Applications SHALL NOT
+  supply it. Omit `end` for an Approval with no expiry. The approved dates are returned in the response and may differ
+  from those requested.
+* Further `supportingInfo` entries carry optional information about the Application, mostly for non-standard
+  Applications. Each may appear once and is identified by its `category`:
 
   | Category | Content | Used for |
   |---|---|---|
+  | `application-type` | `code`: `INITIAL` or `RENEWAL` (optional; see above) | Any Application |
   | `application-reason` | `valueString`: why the Application is being made | e.g. RISK Applications |
   | `comment` | `valueString`: free-text comment | e.g. the clinical justification for an NPPA Application |
   | `exemption` | `code`: the exemption type, from [SA Exemption Type](ValueSet-sa-exemption-type.html); `valueString`: an optional reason | Exemption Applications |
@@ -65,11 +67,13 @@ Example: [submission Bundle](Bundle-sa-example-submission-bundle.html).
 * `prescription` MAY identify the prescription a RISK Application relates to. It is an identifier-only reference
   (`type` = `MedicationRequest`) whose `identifier.system` identifies the prescription identifier type, e.g.
   [SA PTDS Prescription Id](NamingSystem-sa-ptds-prescription-id.html). The prescription itself is not included.
-* These elements, `item` and the `requested-period` extension are for non-standard Applications only, and SHALL be
-  accompanied by a `subType` (invariant `sa-claim-2`).
-* The [nominated-pharmacy](StructureDefinition-nominated-pharmacy.html) extension MAY identify the pharmacy nominated
-  to dispense, by its pharmacy claimant number. Where the Application is approved, it is carried on the Entitlement as
-  `approval-detail.provider`.
+* The `application-reason`, `comment` and `exemption` entries, `prescription`, `item` and `billablePeriod` are for
+  non-standard Applications only, and SHALL be accompanied by a `subType` (invariant `sa-claim-2`).
+* `careTeam` MAY identify the pharmacy nominated to dispense. It has a single entry (`sequence` = 1) whose `provider`
+  is an identifier-only reference (`type` = `Organization`) carrying the pharmacy claimant number as a `secondary`
+  identifier in the [SA Pharmacy Claimant Number](NamingSystem-sa-pharmacy-claimant-number.html) system. No
+  Organization resource is included. Where the Application is approved, the same identifier is carried on the
+  Entitlement as `approval-detail.provider`.
 
 ### Clinical criteria and answers (QuestionnaireResponse)
 
@@ -78,8 +82,8 @@ Standard Applications only.
 
 * `questionnaire` identifies the form and its version as `{form canonical}|{form version}`. See
   [Form and Criterion Identity](form-identity.html). FHIR-native clients **SHALL** version-pin this canonical.
-* `subject` references the Patient; `author` references the **Applicant**; `authored` is the date the practitioner
-  completed the form.
+* `subject` references the Patient; `author` references the **Applicant**; `authored` MAY give the date
+  the practitioner completed the form; where it is absent, the application date is the date part of `Claim.created`.
 * `status` is always `completed`.
 * `identifier` MAY carry the submitter's own reference, used for support and duplicate investigation.
 * Each answered criterion is an `item` whose `linkId` is the five character, zero padded `criterionIdentifier` and whose

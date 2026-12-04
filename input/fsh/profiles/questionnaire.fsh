@@ -68,8 +68,9 @@ version-pin the canonical (see Form and Criterion Identity).
 * status MS
 * subject 1..1 MS
 * subject only Reference(SAPatient)
-* authored 1..1 MS
-* authored ^short = "When the practitioner completed the form"
+* authored 0..1 MS
+* authored ^short = "When the practitioner completed the form, if known"
+* authored ^comment = "Optional. Where absent, the application date is taken from the date part of Claim.created."
 * author 1..1 MS
 * author only Reference(SAPractitioner)
 * author ^short = "The Applicant"

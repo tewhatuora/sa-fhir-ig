@@ -57,7 +57,6 @@ InstanceOf: SAClaim
 Usage: #example
 Title: "Example Special Authority Application (Claim)"
 Description: "A standard Special Authority Application as submitted. No identifier (allocated by the API) and no item (coverage is derived from the form)."
-* extension[applicationType].valueCode = #INITIAL
 * status = #active
 * type = $claim-type#pharmacy
 * use = #preauthorization
@@ -68,6 +67,9 @@ Description: "A standard Special Authority Application as submitted. No identifi
 * supportingInfo[questionnaireResponse].sequence = 1
 * supportingInfo[questionnaireResponse].category = SASupportingInfoCategoryCS#questionnaire-response
 * supportingInfo[questionnaireResponse].valueReference = Reference(sa-example-qr)
+* supportingInfo[applicationType].sequence = 2
+* supportingInfo[applicationType].category = SASupportingInfoCategoryCS#application-type
+* supportingInfo[applicationType].code = SAApplicationTypeCS#INITIAL "Initial"
 * insurance[0].sequence = 1
 * insurance[0].focal = true
 * insurance[0].coverage.display = "Pharmaceutical Schedule"
@@ -100,13 +102,16 @@ Description: "An NPPA Application. It is not assessed against a form, so it has 
 * status = #active
 * type = $claim-type#pharmacy
 * subType = SAApprovalTypeCS#EXCP "Exceptional circumstances"
-* extension[nominatedPharmacy].valueIdentifier.system = $SA-ClaimantNumber
-* extension[nominatedPharmacy].valueIdentifier.value = "1234"
 * use = #preauthorization
 * patient = Reference(sa-example-patient)
 * created = "2026-10-14T12:00:00+13:00"
 * provider = Reference(sa-example-applicant)
 * priority = $processpriority#normal
+* careTeam[0].sequence = 1
+* careTeam[0].provider.type = "Organization"
+* careTeam[0].provider.identifier.use = #secondary
+* careTeam[0].provider.identifier.system = $SA-ClaimantNumber
+* careTeam[0].provider.identifier.value = "1234"
 * insurance[0].sequence = 1
 * insurance[0].focal = true
 * insurance[0].coverage.display = "Pharmaceutical Schedule"
@@ -125,15 +130,18 @@ Description: "A RISK Application. It is not assessed against a form, so it has n
 * status = #active
 * type = $claim-type#pharmacy
 * subType = SAApprovalTypeCS#RISK "Risk"
-* extension[requestedPeriod].valuePeriod.start = "2026-11-04"
-* extension[requestedPeriod].valuePeriod.end = "2026-12-03"
-* extension[nominatedPharmacy].valueIdentifier.system = $SA-ClaimantNumber
-* extension[nominatedPharmacy].valueIdentifier.value = "1234"
 * use = #preauthorization
 * patient = Reference(sa-example-patient)
 * created = "2026-11-04T10:15:00+13:00"
+* billablePeriod.start = "2026-11-04"
+* billablePeriod.end = "2026-12-03"
 * provider = Reference(sa-example-applicant)
 * priority = $processpriority#normal
+* careTeam[0].sequence = 1
+* careTeam[0].provider.type = "Organization"
+* careTeam[0].provider.identifier.use = #secondary
+* careTeam[0].provider.identifier.system = $SA-ClaimantNumber
+* careTeam[0].provider.identifier.value = "1234"
 * prescription.type = "MedicationRequest"
 * prescription.identifier.system = $SA-PtdsPrescriptionId
 * prescription.identifier.value = "123456789"

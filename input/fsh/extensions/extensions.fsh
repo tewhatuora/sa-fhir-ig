@@ -31,60 +31,6 @@ Description: "Indicates the applicant is requesting a waiver. Treated as `false`
 
 // --- Claim extensions --------------------------------------------------------
 
-Extension: NominatedPharmacy
-Id: nominated-pharmacy
-Title: "Nominated Pharmacy"
-Description: """
-The pharmacy nominated to dispense under the requested Approval, identified by its pharmacy claimant number.
-
-Optional. Where the Application is approved, the same identifier is carried on the resulting Entitlement in
-`approval-detail.provider`, and can be searched with the `provider` search parameter on `Coverage`.
-"""
-* ^status = #draft
-* ^context[0].type = #element
-* ^context[0].expression = "Claim"
-* value[x] 1..1
-* value[x] only Identifier
-* valueIdentifier.system 1..1
-* valueIdentifier.system = $SA-ClaimantNumber (exactly)
-* valueIdentifier.value 1..1
-
-Extension: RequestedPeriod
-Id: requested-period
-Title: "Requested Period"
-Description: """
-The period for which the Approval is requested: the effective date (`start`) and the expiry date (`end`).
-
-Supplied **only** for non-standard Applications whose period is set by the submitter, such as exemptions. Standard
-Special Authority Applications SHALL NOT supply it: their period is determined by the form on approval.
-
-`start` is required. `end` is omitted for an Approval with no expiry (a lifetime Approval). The dates actually approved
-are returned in `ClaimResponse.preAuthPeriod` and on the Entitlement (`Coverage.period`), and may differ from those
-requested.
-"""
-* ^status = #draft
-* ^context[0].type = #element
-* ^context[0].expression = "Claim"
-* value[x] 1..1
-* value[x] only Period
-* valuePeriod.start 1..1
-* valuePeriod.start ^short = "Requested effective date"
-* valuePeriod.end ^short = "Requested expiry date - omitted for a lifetime Approval"
-
-Extension: ApplicationType
-Id: application-type
-Title: "Application Type"
-Description: """
-Whether the Special Authority Application is an initial application (`INITIAL`) or a renewal of an existing Approval
-(`RENEWAL`). Optional. Where it is absent, the service determines the type from the patient's existing Approvals.
-"""
-* ^status = #draft
-* ^context[0].type = #element
-* ^context[0].expression = "Claim"
-* value[x] 1..1
-* value[x] only code
-* valueCode from SAApplicationTypeVS (required)
-
 Extension: SubmissionContext
 Id: submission-context
 Title: "Submission Context"

@@ -150,6 +150,7 @@ Title: "SA Claim Supporting Info Category"
 Description: "Categories of Claim.supportingInfo used on a Special Authority Application."
 * insert SACodeSystem
 * #questionnaire-response "Questionnaire response" "The QuestionnaireResponse carrying the clinical criteria and answers for the Application."
+* #application-type "Application type" "Whether the Application is an initial application or a renewal. The type is carried in supportingInfo.code."
 * #application-reason "Application reason" "The reason a non-standard Application is being made, e.g. why a RISK Approval is needed."
 * #comment "Comment" "A free-text comment on the Application, e.g. the clinical justification for an NPPA Application."
 * #exemption "Exemption" "The exemption being applied for. The exemption type is carried in supportingInfo.code."
