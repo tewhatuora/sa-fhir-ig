@@ -1,0 +1,319 @@
+{
+  "resourceType": "Bundle",
+  "id": "sa-example-submission-standard-initial",
+  "meta": {
+    "profile": [
+      "https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-submission-bundle"
+    ]
+  },
+  "type": "collection",
+  "timestamp": "2026-11-04T10:15:00+13:00",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000100000001",
+      "resource": {
+        "resourceType": "Claim",
+        "meta": {
+          "profile": [
+            "https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-claim"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Special Authority Application (INITIAL), criteria in QuestionnaireResponse</div>"
+        },
+        "extension": [
+          {
+            "url": "https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/submission-context",
+            "extension": [
+              {
+                "url": "sourceSystemId",
+                "valueString": "special-authority-portal"
+              },
+              {
+                "url": "sourceSystemVendor",
+                "valueString": "Health New Zealand"
+              },
+              {
+                "url": "sourceSubmittedAt",
+                "valueDateTime": "2026-11-04T10:15:00+13:00"
+              }
+            ]
+          }
+        ],
+        "status": "active",
+        "type": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+              "code": "pharmacy"
+            }
+          ]
+        },
+        "use": "preauthorization",
+        "patient": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000100000003"
+        },
+        "created": "2026-11-04T10:15:00+13:00",
+        "provider": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000100000004"
+        },
+        "priority": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/processpriority",
+              "code": "normal"
+            }
+          ]
+        },
+        "supportingInfo": [
+          {
+            "sequence": 1,
+            "category": {
+              "coding": [
+                {
+                  "system": "https://fhir-ig.digital.health.nz/special-authority/CodeSystem/sa-supporting-info-category",
+                  "code": "questionnaire-response"
+                }
+              ]
+            },
+            "valueReference": {
+              "reference": "urn:uuid:00000000-0000-4000-8000-000100000002"
+            }
+          },
+          {
+            "sequence": 2,
+            "category": {
+              "coding": [
+                {
+                  "system": "https://fhir-ig.digital.health.nz/special-authority/CodeSystem/sa-supporting-info-category",
+                  "code": "application-type"
+                }
+              ]
+            },
+            "code": {
+              "coding": [
+                {
+                  "system": "https://fhir-ig.digital.health.nz/special-authority/CodeSystem/sa-application-type",
+                  "code": "INITIAL"
+                }
+              ]
+            }
+          }
+        ],
+        "insurance": [
+          {
+            "sequence": 1,
+            "focal": true,
+            "coverage": {
+              "display": "Pharmaceutical Schedule"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000100000002",
+      "resource": {
+        "resourceType": "QuestionnaireResponse",
+        "meta": {
+          "profile": [
+            "https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-questionnaire-response"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Answers to form SA2525, 8 criteria, 2026-11-04</div>"
+        },
+        "identifier": {
+          "value": "EXAMPLE-CHEM-SA2525-0001"
+        },
+        "questionnaire": "https://fhir-ig.digital.health.nz/special-authority/Questionnaire/SA2525|a3f2b8c91d4e7062",
+        "status": "completed",
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000100000003"
+        },
+        "authored": "2026-11-04",
+        "author": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000100000004"
+        },
+        "item": [
+          {
+            "linkId": "00001",
+            "text": "Mild to moderate ileal, ileocaecal or proximal Crohn's disease",
+            "answer": [
+              {
+                "valueBoolean": true
+              }
+            ]
+          },
+          {
+            "linkId": "00002",
+            "text": "Diabetes",
+            "answer": [
+              {
+                "valueBoolean": true
+              }
+            ]
+          },
+          {
+            "linkId": "00003",
+            "text": "Cushingoid habitus",
+            "answer": [
+              {
+                "valueBoolean": false
+              }
+            ]
+          },
+          {
+            "linkId": "00004",
+            "text": "Osteoporosis where there is significant risk of fracture",
+            "answer": [
+              {
+                "valueBoolean": false
+              }
+            ]
+          },
+          {
+            "linkId": "00005",
+            "text": "Severe acne following treatment with conventional corticosteroid therapy",
+            "answer": [
+              {
+                "valueBoolean": false
+              }
+            ]
+          },
+          {
+            "linkId": "00006",
+            "text": "History of severe psychiatric problems associated with corticosteroid treatment",
+            "answer": [
+              {
+                "valueBoolean": false
+              }
+            ]
+          },
+          {
+            "linkId": "00007",
+            "text": "History of major mental illness (such as bipolar affective disorder) where the risk of conventional corticosteroid treatment causing relapse is considered to be high",
+            "answer": [
+              {
+                "valueBoolean": false
+              }
+            ]
+          },
+          {
+            "linkId": "00008",
+            "text": "Relapse during pregnancy (where conventional corticosteroids are considered to be contraindicated)",
+            "answer": [
+              {
+                "valueBoolean": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000100000003",
+      "resource": {
+        "resourceType": "Patient",
+        "meta": {
+          "profile": [
+            "https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-patient"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Aroha Example, NHI ZZZ0016, born 1980-04-15</div>"
+        },
+        "identifier": [
+          {
+            "use": "official",
+            "system": "https://standards.digital.health.nz/ns/nhi-id",
+            "value": "ZZZ0016"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Example",
+            "given": [
+              "Aroha"
+            ]
+          }
+        ],
+        "birthDate": "1980-04-15",
+        "address": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org.nz/fhir/StructureDefinition/suburb",
+                "valueString": "Example Suburb"
+              }
+            ],
+            "use": "home",
+            "line": [
+              "10 Example Street"
+            ],
+            "city": "Auckland",
+            "postalCode": "1010",
+            "country": "NZ"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000100000004",
+      "resource": {
+        "resourceType": "Practitioner",
+        "meta": {
+          "profile": [
+            "https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-practitioner"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Applicant: Taylor Practitioner, CPN 99ZZZZ, Medical Council 99478</div>"
+        },
+        "identifier": [
+          {
+            "use": "official",
+            "system": "https://standards.digital.health.nz/ns/hpi-person-id",
+            "value": "99ZZZZ"
+          },
+          {
+            "use": "secondary",
+            "system": "https://standards.digital.health.nz/ns/medical-council-id",
+            "value": "99478"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Practitioner",
+            "given": [
+              "Taylor"
+            ]
+          }
+        ],
+        "address": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org.nz/fhir/StructureDefinition/suburb",
+                "valueString": "Example Suburb"
+              }
+            ],
+            "use": "work",
+            "line": [
+              "20 Medical Centre Road"
+            ],
+            "city": "Auckland",
+            "postalCode": "1023",
+            "country": "NZ"
+          }
+        ]
+      }
+    }
+  ]
+}

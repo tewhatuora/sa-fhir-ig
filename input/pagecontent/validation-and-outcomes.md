@@ -62,5 +62,5 @@ The Application status is **never** mapped to `QuestionnaireResponse.status`, wh
 Outcome codes, their conditions and rule evaluation order are defined by Health NZ. A single **Error Code Catalogue**
 is published and used for every channel, so the reason text is identical everywhere.
 
-The catalogue is represented by the [SA Outcome Code](CodeSystem-sa-outcome-code.html) code system, which is defined with
-`content = not-present` until the catalogue is published.
+The catalogue is represented by the [SA Outcome Code](CodeSystem-sa-outcome-code.html) code system. Until the catalogue
+is published, the code system is a fragment (`content = fragment`) listing only the codes defined so far.

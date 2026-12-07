@@ -1,0 +1,260 @@
+{
+  "resourceType": "Bundle",
+  "id": "sa-example-submission-standard-renewal",
+  "meta": {
+    "profile": [
+      "https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-submission-bundle"
+    ]
+  },
+  "type": "collection",
+  "timestamp": "2026-11-04T10:15:00+13:00",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000300000001",
+      "resource": {
+        "resourceType": "Claim",
+        "meta": {
+          "profile": [
+            "https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-claim"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Special Authority Application (RENEWAL), criteria in QuestionnaireResponse</div>"
+        },
+        "extension": [
+          {
+            "url": "https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/submission-context",
+            "extension": [
+              {
+                "url": "sourceSystemId",
+                "valueString": "special-authority-portal"
+              },
+              {
+                "url": "sourceSystemVendor",
+                "valueString": "Health New Zealand"
+              },
+              {
+                "url": "sourceSubmittedAt",
+                "valueDateTime": "2026-11-04T10:15:00+13:00"
+              }
+            ]
+          }
+        ],
+        "status": "active",
+        "type": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+              "code": "pharmacy"
+            }
+          ]
+        },
+        "use": "preauthorization",
+        "patient": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000300000003"
+        },
+        "created": "2026-11-04T10:15:00+13:00",
+        "provider": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000300000004"
+        },
+        "priority": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/processpriority",
+              "code": "normal"
+            }
+          ]
+        },
+        "supportingInfo": [
+          {
+            "sequence": 1,
+            "category": {
+              "coding": [
+                {
+                  "system": "https://fhir-ig.digital.health.nz/special-authority/CodeSystem/sa-supporting-info-category",
+                  "code": "questionnaire-response"
+                }
+              ]
+            },
+            "valueReference": {
+              "reference": "urn:uuid:00000000-0000-4000-8000-000300000002"
+            }
+          },
+          {
+            "sequence": 2,
+            "category": {
+              "coding": [
+                {
+                  "system": "https://fhir-ig.digital.health.nz/special-authority/CodeSystem/sa-supporting-info-category",
+                  "code": "application-type"
+                }
+              ]
+            },
+            "code": {
+              "coding": [
+                {
+                  "system": "https://fhir-ig.digital.health.nz/special-authority/CodeSystem/sa-application-type",
+                  "code": "RENEWAL"
+                }
+              ]
+            }
+          }
+        ],
+        "insurance": [
+          {
+            "sequence": 1,
+            "focal": true,
+            "coverage": {
+              "display": "Pharmaceutical Schedule"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000300000002",
+      "resource": {
+        "resourceType": "QuestionnaireResponse",
+        "meta": {
+          "profile": [
+            "https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-questionnaire-response"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Answers to form SA2525, 2 criteria, 2026-09-05</div>"
+        },
+        "identifier": {
+          "value": "EXAMPLE-CHEM-SA2525-0003"
+        },
+        "questionnaire": "https://fhir-ig.digital.health.nz/special-authority/Questionnaire/SA2525|a3f2b8c91d4e7062",
+        "status": "completed",
+        "subject": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000300000003"
+        },
+        "authored": "2026-09-05",
+        "author": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000300000004"
+        },
+        "item": [
+          {
+            "linkId": "00008",
+            "text": "The patient has a reduction in active lesions (e.g. inflammatory nodules, abscesses, draining fistulae) of 25% or more from baseline",
+            "answer": [
+              {
+                "valueBoolean": true
+              }
+            ]
+          },
+          {
+            "linkId": "00009",
+            "text": "The patient has a DLQI improvement of 4 or more from baseline",
+            "answer": [
+              {
+                "valueBoolean": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000300000003",
+      "resource": {
+        "resourceType": "Patient",
+        "meta": {
+          "profile": [
+            "https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-patient"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Aroha Example, NHI ZZZ0016, born 1980-04-15</div>"
+        },
+        "identifier": [
+          {
+            "use": "official",
+            "system": "https://standards.digital.health.nz/ns/nhi-id",
+            "value": "ZZZ0016"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Example",
+            "given": [
+              "Aroha"
+            ]
+          }
+        ],
+        "birthDate": "1980-04-15",
+        "address": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org.nz/fhir/StructureDefinition/suburb",
+                "valueString": "Example Suburb"
+              }
+            ],
+            "use": "home",
+            "line": [
+              "10 Example Street"
+            ],
+            "city": "Auckland",
+            "postalCode": "1010",
+            "country": "NZ"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000300000004",
+      "resource": {
+        "resourceType": "Practitioner",
+        "meta": {
+          "profile": [
+            "https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-practitioner"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Applicant: Taylor Practitioner, Medical Council 99478</div>"
+        },
+        "identifier": [
+          {
+            "use": "official",
+            "system": "https://standards.digital.health.nz/ns/medical-council-id",
+            "value": "99478"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Practitioner",
+            "given": [
+              "Taylor"
+            ]
+          }
+        ],
+        "address": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org.nz/fhir/StructureDefinition/suburb",
+                "valueString": "Example Suburb"
+              }
+            ],
+            "use": "work",
+            "line": [
+              "20 Dermatology Clinic Road"
+            ],
+            "city": "Auckland",
+            "postalCode": "1023",
+            "country": "NZ"
+          }
+        ]
+      }
+    }
+  ]
+}

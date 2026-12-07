@@ -1,0 +1,180 @@
+{
+  "resourceType": "Bundle",
+  "id": "sa-example-response-risk",
+  "meta": {
+    "profile": [
+      "https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-response-bundle"
+    ]
+  },
+  "type": "collection",
+  "timestamp": "2026-11-04T10:15:07+13:00",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000400000001",
+      "resource": {
+        "resourceType": "ClaimResponse",
+        "meta": {
+          "profile": [
+            "https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-application-claimresponse"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Application 000200004 approved: Approval 26SA0004603, 2026-11-04 to 2026-12-03</div>"
+        },
+        "extension": [
+          {
+            "url": "https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/application-status",
+            "extension": [
+              {
+                "url": "status",
+                "valueCode": "DONE"
+              },
+              {
+                "url": "outcome",
+                "valueCode": "APPROVED"
+              }
+            ]
+          }
+        ],
+        "identifier": [
+          {
+            "system": "https://fhir-ig.digital.health.nz/special-authority/ns/approval-number",
+            "value": "26SA0004603"
+          }
+        ],
+        "status": "active",
+        "type": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+              "code": "pharmacy"
+            }
+          ]
+        },
+        "use": "preauthorization",
+        "patient": {
+          "reference": "urn:uuid:00000000-0000-4000-9000-000400000002"
+        },
+        "created": "2026-11-04T10:15:07+13:00",
+        "insurer": {
+          "display": "Health New Zealand | Te Whatu Ora"
+        },
+        "requestor": {
+          "reference": "urn:uuid:00000000-0000-4000-9000-000400000003"
+        },
+        "request": {
+          "type": "Claim",
+          "identifier": {
+            "system": "https://fhir-ig.digital.health.nz/special-authority/ns/application-number",
+            "value": "000200004"
+          }
+        },
+        "outcome": "complete",
+        "disposition": "Application approved",
+        "preAuthRef": "26SA0004603",
+        "preAuthPeriod": {
+          "start": "2026-11-04",
+          "end": "2026-12-03"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000400000002",
+      "resource": {
+        "resourceType": "Patient",
+        "meta": {
+          "profile": [
+            "https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-patient"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Aroha Example, NHI ZZZ0016, born 1980-04-15</div>"
+        },
+        "identifier": [
+          {
+            "use": "official",
+            "system": "https://standards.digital.health.nz/ns/nhi-id",
+            "value": "ZZZ0016"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Example",
+            "given": [
+              "Aroha"
+            ]
+          }
+        ],
+        "birthDate": "1980-04-15",
+        "address": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org.nz/fhir/StructureDefinition/suburb",
+                "valueString": "Example Suburb"
+              }
+            ],
+            "use": "home",
+            "line": [
+              "10 Example Street"
+            ],
+            "city": "Auckland",
+            "postalCode": "1010",
+            "country": "NZ"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-9000-000400000003",
+      "resource": {
+        "resourceType": "Practitioner",
+        "meta": {
+          "profile": [
+            "https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-practitioner"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Applicant: Taylor Practitioner, Medical Council 99478</div>"
+        },
+        "identifier": [
+          {
+            "use": "official",
+            "system": "https://standards.digital.health.nz/ns/medical-council-id",
+            "value": "99478"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Practitioner",
+            "given": [
+              "Taylor"
+            ]
+          }
+        ],
+        "address": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org.nz/fhir/StructureDefinition/suburb",
+                "valueString": "Example Suburb"
+              }
+            ],
+            "use": "work",
+            "line": [
+              "20 Dermatology Clinic Road"
+            ],
+            "city": "Auckland",
+            "postalCode": "1023",
+            "country": "NZ"
+          }
+        ]
+      }
+    }
+  ]
+}

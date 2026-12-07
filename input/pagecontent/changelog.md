@@ -1,5 +1,6 @@
 | Date | Version | Change |
 |---|---|---|
+| 2026-12-04 | 0.3.6 | Updated examples for submit application. The [SA Outcome Code](CodeSystem-sa-outcome-code.html) code system is now a fragment, with one example `SAD000.001`. |
 | 2026-12-04 | 0.3.5 | `QuestionnaireResponse.authored` is now optional, `Claim.created` is used instead. Application type moved from a claim extension to supportingInfo. The requested effective and expiry dates move from the `requested-period` extension to `Claim.billablePeriod`. The nominated pharmacy moves from the `nominated-pharmacy` extension to `Claim.careTeam`. |
 | 2026-12-03 | 0.3.4 | Non-standard Application details on `Claim`: `prescription` (identifier-only, e.g. [SA PTDS Prescription Id](NamingSystem-sa-ptds-prescription-id.html)) and `supportingInfo` entries for `application-reason`, `comment` and `exemption` (type from the new [SA Exemption Type](ValueSet-sa-exemption-type.html) value set). These require a `subType` (`sa-claim-2`). Added a RISK example. |
 | 2026-12-03 | 0.3.3 | The QuestionnaireResponse is now required only for standard Applications (invariant `sa-claim-3`). A non-standard Application, identified by `Claim.subType`, is submitted without one. Added `clientReference` to the [submission-context](StructureDefinition-submission-context.html) extension for Applications without a QuestionnaireResponse. |

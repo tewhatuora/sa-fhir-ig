@@ -11,7 +11,7 @@ description: >-
   Sector facing FHIR API for submitting Special Authority Applications and
   enquiring on Special Authority Applications and Approvals.
 status: draft
-version: 0.3.5
+version: 0.3.6
 fhirVersion: 4.0.1
 copyrightYear: 2026+
 releaseLabel: draft # ci-build | draft | qa-preview | ballot | trial-use | release | update | normative+trial-use
@@ -163,3 +163,54 @@ groups:
       - NamingSystem/sa-pharmacy-claimant-number
       - NamingSystem/sa-pharmacode
       - NamingSystem/sa-ptds-prescription-id
+
+# Predefined example resources in input/examples
+resources:
+  Bundle/sa-example-submission-standard-initial:
+    name: "Example Submission Bundle - Standard Application (initial)"
+    description: "A standard Special Authority Application for form SA2525: an initial application, with the clinical criteria answered in the QuestionnaireResponse."
+    exampleCanonical: https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-submission-bundle
+  Bundle/sa-example-submission-standard-referrer:
+    name: "Example Submission Bundle - Standard Application with a referrer"
+    description: "A standard initial Application for form SA2525 where a referring practitioner is identified with the referring-practitioner extension on the QuestionnaireResponse."
+    exampleCanonical: https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-submission-bundle
+  Bundle/sa-example-submission-standard-renewal:
+    name: "Example Submission Bundle - Standard Application (renewal)"
+    description: "A standard Application for form SA2525 renewing an existing Approval (application type RENEWAL)."
+    exampleCanonical: https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-submission-bundle
+  Bundle/sa-example-submission-risk:
+    name: "Example Submission Bundle - RISK Application"
+    description: "A non-standard RISK Application with no QuestionnaireResponse: requested pharmaceutical, requested period, nominated pharmacy, related PTDS prescription and the reason for the Application."
+    exampleCanonical: https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-submission-bundle
+  Bundle/sa-example-submission-nppa:
+    name: "Example Submission Bundle - NPPA Application"
+    description: "A non-standard NPPA (exceptional circumstances) Application with no QuestionnaireResponse: requested pharmaceutical, requested period, nominated pharmacy and a clinical justification comment."
+    exampleCanonical: https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-submission-bundle
+  Bundle/sa-example-submission-eb-exemption:
+    name: "Example Submission Bundle - Exemption Application"
+    description: "A non-standard exemption Application (epidermolysis bullosa bandages) with no QuestionnaireResponse: exemption type, a requested period with no end date (lifetime) and a comment."
+    exampleCanonical: https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-submission-bundle
+  Bundle/sa-example-response-standard-initial:
+    name: "Example Response Bundle - Standard Application approved"
+    description: "Response to the standard initial Application example (sa-example-submission-standard-initial): approved, with the Approval Number and approved period."
+    exampleCanonical: https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-response-bundle
+  Bundle/sa-example-response-standard-referrer:
+    name: "Example Response Bundle - Standard Application declined (existing Approval)"
+    description: "Response to the standard Application with a referrer example (sa-example-submission-standard-referrer): declined because a conflicting Approval exists, with the outcome code, an OperationOutcome and the existing-approval extension."
+    exampleCanonical: https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-response-bundle
+  Bundle/sa-example-response-standard-renewal:
+    name: "Example Response Bundle - Renewal approved"
+    description: "Response to the renewal example (sa-example-submission-standard-renewal): approved."
+    exampleCanonical: https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-response-bundle
+  Bundle/sa-example-response-risk:
+    name: "Example Response Bundle - RISK Application approved"
+    description: "Response to the RISK Application example (sa-example-submission-risk): approved for the requested period."
+    exampleCanonical: https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-response-bundle
+  Bundle/sa-example-response-nppa:
+    name: "Example Response Bundle - NPPA Application pending review"
+    description: "Response to the NPPA Application example (sa-example-submission-nppa): accepted and pending manual review, so no outcome or Approval Number yet."
+    exampleCanonical: https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-response-bundle
+  Bundle/sa-example-response-eb-exemption:
+    name: "Example Response Bundle - Exemption Application approved (lifetime)"
+    description: "Response to the exemption Application example (sa-example-submission-eb-exemption): approved with no expiry date."
+    exampleCanonical: https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-response-bundle

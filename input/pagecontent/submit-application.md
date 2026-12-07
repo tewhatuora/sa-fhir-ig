@@ -22,7 +22,14 @@ Bundle (collection)
 Application is only meaningful with its patient and practitioner context (and, for a standard Application, its
 questionnaire), and these are accepted or rejected atomically. All references between entries SHALL resolve within the Bundle.
 
-Example: [submission Bundle](Bundle-sa-example-submission-bundle.html).
+Examples:
+
+* [standard Application - initial](Bundle-sa-example-submission-standard-initial.html),
+  [with a referrer](Bundle-sa-example-submission-standard-referrer.html) and
+  [renewal](Bundle-sa-example-submission-standard-renewal.html) (form SA2525)
+* non-standard Applications: [RISK](Bundle-sa-example-submission-risk.html),
+  [NPPA](Bundle-sa-example-submission-nppa.html) and
+  [exemption](Bundle-sa-example-submission-eb-exemption.html)
 
 ### The Application (Claim)
 
@@ -129,7 +136,7 @@ later schedule change silently altering the scope of an existing approval.
 
 For NPPA and panel approval Applications, where no form declares coverage, the requested pharmaceuticals are carried in
 `Claim.item.productOrService.coding`, identified by NZMT CTPP ID (`http://nzmt.org.nz`, preferred) and/or Pharmacode,
-with `display` populated for support purposes. See the [NPPA example](Claim-sa-example-claim-nppa.html) and the [RISK example](Claim-sa-example-claim-risk.html).
+with `display` populated for support purposes. See the [NPPA example](Bundle-sa-example-submission-nppa.html) and the [RISK example](Bundle-sa-example-submission-risk.html).
 
 ### Submission context
 
@@ -143,8 +150,14 @@ The response is an [SA Response Bundle](StructureDefinition-sa-response-bundle.h
 [SA Outcome OperationOutcome](StructureDefinition-sa-outcome-operationoutcome.html) where there is a reason to report, and
 the resources the ClaimResponse references. See [Validation and Outcomes](validation-and-outcomes.html).
 
-Examples: [approved](Bundle-sa-example-response-bundle-approved.html) and
-[declined because a conflicting Approval exists](Bundle-sa-example-response-bundle-declined.html).
+Examples, each the response to the submission example of the same name:
+
+* [standard Application approved](Bundle-sa-example-response-standard-initial.html)
+* [standard Application declined because a conflicting Approval exists](Bundle-sa-example-response-standard-referrer.html)
+* [renewal approved](Bundle-sa-example-response-standard-renewal.html)
+* [RISK Application approved](Bundle-sa-example-response-risk.html)
+* [NPPA Application pending review](Bundle-sa-example-response-nppa.html)
+* [exemption Application approved, with no expiry](Bundle-sa-example-response-eb-exemption.html)
 
 ### Resubmission
 

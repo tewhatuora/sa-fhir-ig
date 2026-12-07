@@ -43,16 +43,3 @@ Description: "Example applicant practitioner with an HPI CPN and a Medical Counc
 * address[0].city = "Otaki"
 * address[0].postalCode = "5512"
 * address[0].country = "NZ"
-
-Instance: sa-example-referrer
-InstanceOf: SAPractitioner
-Usage: #example
-Title: "Example Referrer"
-Description: "Example referring practitioner. Registration details only - no CPN is held for a referrer."
-* identifier[0].use = #secondary
-* identifier[0].system = $MCNZ
-* identifier[0].value = "54321"
-* name[0].use = #official
-* name[0].family = "Ngata"
-* name[0].given[0] = "Rawiri"
-* name[0].prefix[0] = "Dr"

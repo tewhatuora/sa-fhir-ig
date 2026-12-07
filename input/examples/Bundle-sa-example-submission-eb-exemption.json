@@ -1,0 +1,245 @@
+{
+  "resourceType": "Bundle",
+  "id": "sa-example-submission-eb-exemption",
+  "meta": {
+    "profile": [
+      "https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-submission-bundle"
+    ]
+  },
+  "type": "collection",
+  "timestamp": "2026-11-04T10:15:00+13:00",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000600000001",
+      "resource": {
+        "resourceType": "Claim",
+        "meta": {
+          "profile": [
+            "https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-claim"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">HOSP Application (INITIAL), requested period from 2026-11-04, no expiry, exemption EB_BANDAGES</div>"
+        },
+        "extension": [
+          {
+            "url": "https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/submission-context",
+            "extension": [
+              {
+                "url": "sourceSystemId",
+                "valueString": "special-authority-portal"
+              },
+              {
+                "url": "sourceSystemVendor",
+                "valueString": "Health New Zealand"
+              },
+              {
+                "url": "sourceSubmittedAt",
+                "valueDateTime": "2026-11-04T10:15:00+13:00"
+              },
+              {
+                "url": "clientReference",
+                "valueString": "EXAMPLE-EXEMPTION-EB-0001"
+              }
+            ]
+          }
+        ],
+        "status": "active",
+        "type": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+              "code": "pharmacy"
+            }
+          ]
+        },
+        "subType": {
+          "coding": [
+            {
+              "system": "https://fhir-ig.digital.health.nz/special-authority/CodeSystem/sa-approval-type",
+              "code": "HOSP"
+            }
+          ]
+        },
+        "use": "preauthorization",
+        "patient": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000600000003"
+        },
+        "billablePeriod": {
+          "start": "2026-11-04"
+        },
+        "created": "2026-11-04T10:15:00+13:00",
+        "provider": {
+          "reference": "urn:uuid:00000000-0000-4000-8000-000600000004"
+        },
+        "priority": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/processpriority",
+              "code": "normal"
+            }
+          ]
+        },
+        "supportingInfo": [
+          {
+            "sequence": 1,
+            "category": {
+              "coding": [
+                {
+                  "system": "https://fhir-ig.digital.health.nz/special-authority/CodeSystem/sa-supporting-info-category",
+                  "code": "application-type"
+                }
+              ]
+            },
+            "code": {
+              "coding": [
+                {
+                  "system": "https://fhir-ig.digital.health.nz/special-authority/CodeSystem/sa-application-type",
+                  "code": "INITIAL"
+                }
+              ]
+            }
+          },
+          {
+            "sequence": 2,
+            "category": {
+              "coding": [
+                {
+                  "system": "https://fhir-ig.digital.health.nz/special-authority/CodeSystem/sa-supporting-info-category",
+                  "code": "exemption"
+                }
+              ]
+            },
+            "code": {
+              "coding": [
+                {
+                  "system": "https://fhir-ig.digital.health.nz/special-authority/CodeSystem/sa-exemption-type",
+                  "code": "EB_BANDAGES"
+                }
+              ]
+            }
+          },
+          {
+            "sequence": 3,
+            "category": {
+              "coding": [
+                {
+                  "system": "https://fhir-ig.digital.health.nz/special-authority/CodeSystem/sa-supporting-info-category",
+                  "code": "comment"
+                }
+              ]
+            },
+            "valueString": "NACC-12345. Signed application received."
+          }
+        ],
+        "insurance": [
+          {
+            "sequence": 1,
+            "focal": true,
+            "coverage": {
+              "display": "Pharmaceutical Schedule"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000600000003",
+      "resource": {
+        "resourceType": "Patient",
+        "meta": {
+          "profile": [
+            "https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-patient"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Aroha Example, NHI ZZZ0016, born 1980-04-15</div>"
+        },
+        "identifier": [
+          {
+            "use": "official",
+            "system": "https://standards.digital.health.nz/ns/nhi-id",
+            "value": "ZZZ0016"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Example",
+            "given": [
+              "Aroha"
+            ]
+          }
+        ],
+        "birthDate": "1980-04-15",
+        "address": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org.nz/fhir/StructureDefinition/suburb",
+                "valueString": "Example Suburb"
+              }
+            ],
+            "use": "home",
+            "line": [
+              "10 Example Street"
+            ],
+            "city": "Auckland",
+            "postalCode": "1010",
+            "country": "NZ"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-0000-4000-8000-000600000004",
+      "resource": {
+        "resourceType": "Practitioner",
+        "meta": {
+          "profile": [
+            "https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-practitioner"
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Applicant: Taylor Practitioner, Medical Council 99478</div>"
+        },
+        "identifier": [
+          {
+            "use": "official",
+            "system": "https://standards.digital.health.nz/ns/medical-council-id",
+            "value": "99478"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Practitioner",
+            "given": [
+              "Taylor"
+            ]
+          }
+        ],
+        "address": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org.nz/fhir/StructureDefinition/suburb",
+                "valueString": "Example Suburb"
+              }
+            ],
+            "use": "work",
+            "line": [
+              "20 Dermatology Clinic Road"
+            ],
+            "city": "Auckland",
+            "postalCode": "1023",
+            "country": "NZ"
+          }
+        ]
+      }
+    }
+  ]
+}

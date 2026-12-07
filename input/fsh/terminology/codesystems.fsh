@@ -177,11 +177,9 @@ Description: "All SA exemption type codes."
 CodeSystem: SAOutcomeCodeCS
 Id: sa-outcome-code
 Title: "SA Outcome Code"
-Description: "Machine readable outcome codes from the Special Authority Error Code Catalogue. **The catalogue has not yet been published, so this code system is defined with content = not-present.**"
-* ^status = #draft
-* ^experimental = false
-* ^caseSensitive = true
-* ^content = #not-present
+Description: "Machine readable outcome codes from the Special Authority Error Code Catalogue. **The catalogue has not yet been published, so this code system is a fragment: it lists only the codes defined so far, and further codes will be added.**"
+* insert SACodeSystem
+* #SAD000.001 "NHI unavailable and retries exhausted" "NHI unavailable and retries exhausted."
 
 ValueSet: SAOutcomeCodeVS
 Id: sa-outcome-code
