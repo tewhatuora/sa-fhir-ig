@@ -63,9 +63,14 @@ Severity: #error
 Expression: "subType.exists() or supportingInfo.where(category.coding.where(system = 'https://fhir-ig.digital.health.nz/special-authority/CodeSystem/sa-supporting-info-category' and code = 'questionnaire-response').exists()).exists()"
 
 Invariant: sa-claim-2
-Description: "A non-standard Application - one that supplies item, billablePeriod, prescription, or an application-reason, comment or exemption supportingInfo entry - SHALL identify its pre-approval type in subType."
+Description: "A non-standard Application is one that specifies Claim.subType (its pre-approval type). A non-standard Application SHALL supply at least one of item, billablePeriod, prescription, or an application-reason or exemption supportingInfo entry."
 Severity: #error
-Expression: "(item.exists() or billablePeriod.exists() or prescription.exists() or supportingInfo.where(category.coding.where(system = 'https://fhir-ig.digital.health.nz/special-authority/CodeSystem/sa-supporting-info-category' and (code = 'application-reason' or code = 'comment' or code = 'exemption')).exists()).exists()) implies subType.exists()"
+Expression: "subType.exists() implies (item.exists() or billablePeriod.exists() or prescription.exists() or supportingInfo.where(category.coding.where(system = 'https://fhir-ig.digital.health.nz/special-authority/CodeSystem/sa-supporting-info-category' and (code = 'application-reason' or code = 'exemption')).exists()).exists())"
+
+Invariant: sa-claim-4
+Description: "A standard Application (one with no subType) SHALL NOT supply the non-standard elements: item, billablePeriod, prescription, or an application-reason or exemption supportingInfo entry."
+Severity: #error
+Expression: "subType.exists() or (item.empty() and billablePeriod.empty() and prescription.empty() and supportingInfo.where(category.coding.where(system = 'https://fhir-ig.digital.health.nz/special-authority/CodeSystem/sa-supporting-info-category' and (code = 'application-reason' or code = 'exemption')).exists()).empty())"
 
 Invariant: sa-appstatus-1
 Description: "An outcome is present if, and only if, status is DONE."

@@ -37,7 +37,7 @@ a `Claim` with `use = preauthorization`. Submitted inside an SA Submission Bundl
 * `insurance` is mandatory in FHIR R4 `Claim`. It carries a logical reference to the Pharmaceutical Schedule and has no
   other meaning (see Modelling Notes).
 """
-* obeys sa-claim-2 and sa-claim-3
+* obeys sa-claim-2 and sa-claim-3 and sa-claim-4
 * ^status = #draft
 * extension contains
     SubmissionContext named submissionContext 0..1 MS and
@@ -54,7 +54,7 @@ a `Claim` with `use = preauthorization`. Submitted inside an SA Submission Bundl
 * subType 0..1 MS
 * subType from SAApprovalTypeVS (required)
 * subType ^short = "Pre-approval type - non-standard Applications only, e.g. EXCP, HOSP, TEMPLETON"
-* subType ^comment = "Identifies the type of Approval requested for a non-standard Application, i.e. one that is not assessed against a Pharmaceutical Schedule form. Absent for standard Special Authority Applications, whose type is determined by the form. Required where the Application requests pharmaceuticals (item) or a billablePeriod (sa-claim-2)."
+* subType ^comment = "Identifies the type of Approval requested for a non-standard Application, i.e. one that is not assessed against a Pharmaceutical Schedule form. Absent for standard Special Authority Applications, whose type is determined by the form. A non-standard Application is defined by subType being specified, and SHALL supply at least one of the non-standard elements: item, billablePeriod, prescription, or the application-reason or exemption supportingInfo entries (sa-claim-2). A standard Application, with no subType, SHALL NOT supply any of them (sa-claim-4)."
 * use = #preauthorization
 * patient MS
 * patient only Reference(SAPatient)
@@ -134,7 +134,7 @@ a `Claim` with `use = preauthorization`. Submitted inside an SA Submission Bundl
 * supportingInfo[applicationReason].code 0..0
 * supportingInfo[applicationReason].value[x] 1..1 MS
 * supportingInfo[applicationReason].value[x] only string
-* supportingInfo[comment] ^short = "Free-text comment, e.g. clinical justification for an NPPA Application"
+* supportingInfo[comment] ^short = "Free-text comment - any Application, e.g. clinical justification for an NPPA Application"
 * supportingInfo[comment].category = SASupportingInfoCategoryCS#comment
 * supportingInfo[comment].code 0..0
 * supportingInfo[comment].value[x] 1..1 MS

@@ -1,5 +1,6 @@
 | Date | Version | Change |
 |---|---|---|
+| 2026-12-11 | 0.3.8 | Update constraints for [SA Claim](StructureDefinition-sa-claim.html), comments are now optional on all applications.  |
 | 2026-12-09 | 0.3.7 | [SA Patient](StructureDefinition-sa-patient.html) `name` and `address` are now required, with exactly one of each (`1..1`). |
 | 2026-12-04 | 0.3.6 | Updated examples for submit application. The [SA Outcome Code](CodeSystem-sa-outcome-code.html) code system is now a fragment, with one example `SAD000.001`. |
 | 2026-12-04 | 0.3.5 | `QuestionnaireResponse.authored` is now optional, `Claim.created` is used instead. Application type moved from a claim extension to supportingInfo. The requested effective and expiry dates move from the `requested-period` extension to `Claim.billablePeriod`. The nominated pharmacy moves from the `nominated-pharmacy` extension to `Claim.careTeam`. |
