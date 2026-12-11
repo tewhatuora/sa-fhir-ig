@@ -56,6 +56,8 @@ registration number in `Identifier.value`.
 The HPI CPN is optional in the payload. For the Applicant, where a CPN is present it SHALL agree with the CPN claim in the
 validated access token or the submission is rejected. No CPN is held for the Referrer.
 
+An email address MAY be supplied for the Applicant in `telecom` (`system` = `email`).
+
 The address uses the NZ Base `NzAddress` datatype, as for SA Patient. The first address is the Applicant's work address.
 Suburb is carried **only** in the NZ Base suburb extension - consumers SHALL NOT fall back to `Address.district` or
 parse `Address.line`. `NzAddress` building name, domicile code and geocode are not retained and are dropped by the API.
@@ -73,6 +75,15 @@ parse `Address.line`. `NzAddress` building name, domicile code and geocode are n
 * identifier[cpn].system = $HPI-CPN (exactly)
 * identifier[cpn].value 1..1
 * name 1..* MS
+* telecom ^slicing.discriminator.type = #value
+* telecom ^slicing.discriminator.path = "system"
+* telecom ^slicing.rules = #open
+* telecom ^slicing.description = "Sliced by system."
+* telecom contains email 0..1 MS
+* telecom[email] ^short = "The Applicant's email address - optional"
+* telecom[email].system 1..1
+* telecom[email].system = #email (exactly)
+* telecom[email].value 1..1
 * address MS
 * address only $NzAddress
 * address ^comment = "The first address is treated as the work address of the Applicant. Suburb is carried only in the NZ Base suburb extension."

@@ -119,6 +119,8 @@ role code:
 The Applicant's CPN is taken from the validated access token in preference to the payload. Where a CPN is present in the
 payload and disagrees with the token, the submission is rejected.
 
+An email address MAY be supplied for the Applicant in `Practitioner.telecom`, with `system` = `email`.
+
 The Referrer is **asserted by the Applicant**. It is never authenticated or verified, and the service does not establish that
 the named Referrer agreed to the referral.
 

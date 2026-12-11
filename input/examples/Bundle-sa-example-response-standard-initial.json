@@ -162,6 +162,13 @@
             ]
           }
         ],
+        "telecom": [
+          {
+            "system": "email",
+            "value": "taylor.practitioner@example.com",
+            "use": "work"
+          }
+        ],
         "address": [
           {
             "extension": [
