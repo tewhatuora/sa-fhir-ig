@@ -123,10 +123,11 @@ the named Referrer agreed to the referral.
 
 ### Patient
 
-The Patient is profiled from NZ Base `NzPatient`. The NHI is mandatory. Suburb is carried only in the NZ Base
-[suburb](http://hl7.org.nz/fhir/StructureDefinition/suburb) extension on `Address`; the API does not fall back to
-`district` or parse `line`. Suburb is not mandatory, because NHI addresses are not always validated (no fixed abode,
-overseas and unknown addresses). `NzAddress` building name, domicile code and geocode are accepted but dropped.
+The Patient is profiled from NZ Base `NzPatient`. The NHI is mandatory, and exactly one `name` and exactly one
+`address` SHALL be supplied. Suburb is carried only in the NZ Base [suburb](http://hl7.org.nz/fhir/StructureDefinition/suburb) extension on
+`Address`; the API does not fall back to `district` or parse `line`. Suburb is not mandatory, because NHI addresses are
+not always validated (no fixed abode, overseas and unknown addresses). `NzAddress` building name, domicile code and
+geocode are accepted but dropped.
 
 ### Coverage
 

@@ -10,7 +10,7 @@ Description: """
 The patient who is the subject of a Special Authority Application. Derived from NZ Base `NzPatient`, which supplies
 the `NzAddress` datatype and the NZ Base suburb extension.
 
-The NHI is mandatory. Suburb is carried **only** in the NZ Base suburb extension - consumers SHALL NOT fall back to
+The NHI, exactly one name and exactly one address are mandatory. Suburb is carried **only** in the NZ Base suburb extension - consumers SHALL NOT fall back to
 `Address.district` or parse `Address.line`. NHI addresses are not always validated (no fixed abode, overseas and
 unknown addresses), so suburb is not treated as mandatory. `NzAddress` building name, domicile code and geocode are not
 retained and are dropped by the API.
@@ -19,7 +19,8 @@ retained and are dropped by the API.
 * identifier 1..* MS
 * identifier[NHI] 1..1 MS
 * identifier[NHI].value 1..1 MS
-* name MS
+* name 1..1 MS
+* name ^short = "The patient's name - exactly one"
 * name.use MS
 * name.text MS
 * name.family MS
@@ -27,7 +28,8 @@ retained and are dropped by the API.
 * name.prefix MS
 * name.suffix MS
 * birthDate MS
-* address MS
+* address 1..1 MS
+* address ^short = "The patient's address - exactly one"
 * address.line MS
 * address.extension[suburb] MS
 * address.city MS
