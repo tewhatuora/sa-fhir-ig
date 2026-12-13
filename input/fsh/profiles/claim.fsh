@@ -123,7 +123,8 @@ a `Claim` with `use = preauthorization`. Submitted inside an SA Submission Bundl
     applicationType 0..1 MS and
     applicationReason 0..1 MS and
     comment 0..1 MS and
-    exemption 0..1 MS
+    exemption 0..1 MS and
+    noSignaturePresent 0..1 MS
 * supportingInfo[applicationType] ^short = "INITIAL | RENEWAL - optional; determined by the service when absent"
 * supportingInfo[applicationType].category = SASupportingInfoCategoryCS#application-type
 * supportingInfo[applicationType].code 1..1 MS
@@ -145,6 +146,11 @@ a `Claim` with `use = preauthorization`. Submitted inside an SA Submission Bundl
 * supportingInfo[exemption].code from SAExemptionTypeVS (required)
 * supportingInfo[exemption].value[x] 0..1 MS
 * supportingInfo[exemption].value[x] only string
+* supportingInfo[noSignaturePresent] ^short = "Whether the Application has no signature - any Application"
+* supportingInfo[noSignaturePresent].category = SASupportingInfoCategoryCS#no-signature-present
+* supportingInfo[noSignaturePresent].code 0..0
+* supportingInfo[noSignaturePresent].value[x] 1..1 MS
+* supportingInfo[noSignaturePresent].value[x] only boolean
 * diagnosis 0..0
 * procedure 0..0
 * insurance 1..1

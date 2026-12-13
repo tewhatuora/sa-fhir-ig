@@ -1,5 +1,6 @@
 | Date | Version | Change |
 |---|---|---|
+| 2026-12-11 | 0.3.10 | Added an optional `supportingInfo` entry with category `no-signature-present`. |
 | 2026-12-11 | 0.3.9 | [SA Practitioner](StructureDefinition-sa-practitioner.html) has an optional `email` `telecom` slice for the Applicant's email address. |
 | 2026-12-11 | 0.3.8 | Update constraints for [SA Claim](StructureDefinition-sa-claim.html), comments are now optional on all applications.  |
 | 2026-12-09 | 0.3.7 | [SA Patient](StructureDefinition-sa-patient.html) `name` and `address` are now required, with exactly one of each (`1..1`). |

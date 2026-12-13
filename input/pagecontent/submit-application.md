@@ -68,6 +68,7 @@ Examples:
   | `application-type` | `code`: `INITIAL` or `RENEWAL` (optional; see above) | Any Application |
   | `application-reason` | `valueString`: why the Application is being made | e.g. RISK Applications |
   | `comment` | `valueString`: free-text comment | Any Application, e.g. the clinical justification for an NPPA Application |
+  | `no-signature-present` | `valueBoolean`: `true` where the Application has no signature, `false` where it is signed | Any Application |
   | `exemption` | `code`: the exemption type, from [SA Exemption Type](ValueSet-sa-exemption-type.html); `valueString`: an optional reason | Exemption Applications |
   {:.grid}
 

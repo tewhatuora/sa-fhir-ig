@@ -153,6 +153,7 @@ Description: "Categories of Claim.supportingInfo used on a Special Authority App
 * #application-type "Application type" "Whether the Application is an initial application or a renewal. The type is carried in supportingInfo.code."
 * #application-reason "Application reason" "The reason a non-standard Application is being made, e.g. why a RISK Approval is needed."
 * #comment "Comment" "A free-text comment on the Application, e.g. the clinical justification for an NPPA Application."
+* #no-signature-present "No signature present" "Whether the Application has no signature: valueBoolean true where no signature is present, false where the Application is signed."
 * #exemption "Exemption" "The exemption being applied for. The exemption type is carried in supportingInfo.code."
 
 // --- Exemption type --------------------------------------------------------
