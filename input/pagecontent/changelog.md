@@ -1,3 +1,5 @@
+Changes to this implementation guide, most recent first.
+
 | Date | Version | Change |
 |---|---|---|
 | 2026-12-14 | 0.3.11 | Added optional `supportingInfo` entries for waiver requests: `waiver-supporting-information` and `waiver-clinical-rationale`. Moved `request-for-waiver` from QuestionnaireResponse to `supportingInfo`.  |
