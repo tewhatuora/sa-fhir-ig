@@ -1,5 +1,6 @@
 | Date | Version | Change |
 |---|---|---|
+| 2026-12-14 | 0.3.11 | Added optional `supportingInfo` entries for waiver requests: `waiver-supporting-information` and `waiver-clinical-rationale`. Moved `request-for-waiver` from QuestionnaireResponse to `supportingInfo`.  |
 | 2026-12-11 | 0.3.10 | Added an optional `supportingInfo` entry with category `no-signature-present`. |
 | 2026-12-11 | 0.3.9 | [SA Practitioner](StructureDefinition-sa-practitioner.html) has an optional `email` `telecom` slice for the Applicant's email address. |
 | 2026-12-11 | 0.3.8 | Update constraints for [SA Claim](StructureDefinition-sa-claim.html), comments are now optional on all applications.  |

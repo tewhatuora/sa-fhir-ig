@@ -27,6 +27,7 @@ Examples:
 * [standard Application - initial](Bundle-sa-example-submission-standard-initial.html),
   [with a referrer](Bundle-sa-example-submission-standard-referrer.html) and
   [renewal](Bundle-sa-example-submission-standard-renewal.html) (form SA2525)
+* [standard Application requesting a waiver](Bundle-sa-example-submission-standard-waiver.html) (form SA2525)
 * non-standard Applications: [RISK](Bundle-sa-example-submission-risk.html),
   [NPPA](Bundle-sa-example-submission-nppa.html) and
   [exemption](Bundle-sa-example-submission-eb-exemption.html)
@@ -68,6 +69,9 @@ Examples:
   | `application-type` | `code`: `INITIAL` or `RENEWAL` (optional; see above) | Any Application |
   | `application-reason` | `valueString`: why the Application is being made | e.g. RISK Applications |
   | `comment` | `valueString`: free-text comment | Any Application, e.g. the clinical justification for an NPPA Application |
+  | `request-for-waiver` | `valueBoolean`: `true` where the applicant requests a waiver of the form's clinical criteria; treated as `false` when absent | Standard Applications |
+  | `waiver-supporting-information` | `valueString`: supporting information for the waiver request | Waiver requests (`request-for-waiver` = `true`) |
+  | `waiver-clinical-rationale` | `valueString`: clinical rationale for the waiver request | Waiver requests (`request-for-waiver` = `true`) |
   | `no-signature-present` | `valueBoolean`: `true` where the Application has no signature, `false` where it is signed | Any Application |
   | `exemption` | `code`: the exemption type, from [SA Exemption Type](ValueSet-sa-exemption-type.html); `valueString`: an optional reason | Exemption Applications |
   {:.grid}
@@ -100,7 +104,6 @@ Standard Applications only.
 * `item.text` (criterion name) is stored but never used to identify an answer.
 * Items with no answer are ignored. Nested `item` structures are flattened, since `criterionIdentifier` is unique across
   the whole form.
-* The `request-for-waiver` extension MAY be supplied; it is treated as `false` when absent.
 
 The API does **not** check that every criterion has been answered, and does not validate `criterionIdentifier` against
 the form definition - both are assessed by the service. An incomplete Application is valid against these profiles and is
@@ -160,6 +163,7 @@ Examples, each the response to the submission example of the same name:
 * [standard Application approved](Bundle-sa-example-response-standard-initial.html)
 * [standard Application declined because a conflicting Approval exists](Bundle-sa-example-response-standard-referrer.html)
 * [renewal approved](Bundle-sa-example-response-standard-renewal.html)
+* [waiver request pending review](Bundle-sa-example-response-standard-waiver.html)
 * [RISK Application approved](Bundle-sa-example-response-risk.html)
 * [NPPA Application pending review](Bundle-sa-example-response-nppa.html)
 * [exemption Application approved, with no expiry](Bundle-sa-example-response-eb-exemption.html)

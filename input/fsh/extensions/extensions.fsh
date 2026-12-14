@@ -19,16 +19,6 @@ that the named referrer agreed to the referral. Only registration details are he
 * value[x] 1..1
 * value[x] only Reference(SAPractitioner)
 
-Extension: RequestForWaiver
-Id: request-for-waiver
-Title: "Request For Waiver"
-Description: "Indicates the applicant is requesting a waiver. Treated as `false` when absent."
-* ^status = #draft
-* ^context[0].type = #element
-* ^context[0].expression = "QuestionnaireResponse"
-* value[x] 1..1
-* value[x] only boolean
-
 // --- Claim extensions --------------------------------------------------------
 
 Extension: SubmissionContext

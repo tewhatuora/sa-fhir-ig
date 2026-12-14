@@ -11,7 +11,7 @@ description: >-
   Sector facing FHIR API for submitting Special Authority Applications and
   enquiring on Special Authority Applications and Approvals.
 status: draft
-version: 0.3.10
+version: 0.3.11
 fhirVersion: 4.0.1
 copyrightYear: 2026+
 releaseLabel: draft # ci-build | draft | qa-preview | ballot | trial-use | release | update | normative+trial-use
@@ -114,7 +114,6 @@ groups:
     description: Extensions defined by this guide.
     resources:
       - StructureDefinition/referring-practitioner
-      - StructureDefinition/request-for-waiver
       - StructureDefinition/submission-context
       - StructureDefinition/application-status
       - StructureDefinition/existing-approval
@@ -178,6 +177,10 @@ resources:
     name: "Example Submission Bundle - Standard Application (renewal)"
     description: "A standard Application for form SA2525 renewing an existing Approval (application type RENEWAL)."
     exampleCanonical: https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-submission-bundle
+  Bundle/sa-example-submission-standard-waiver:
+    name: "Example Submission Bundle - Standard Application requesting a waiver"
+    description: "A standard initial Application for form SA2525 where the clinical criteria are not met and the applicant requests a waiver: the request-for-waiver, waiver supporting information and clinical rationale entries are supplied in Claim.supportingInfo."
+    exampleCanonical: https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-submission-bundle
   Bundle/sa-example-submission-risk:
     name: "Example Submission Bundle - RISK Application"
     description: "A non-standard RISK Application with no QuestionnaireResponse: requested pharmaceutical, requested period, nominated pharmacy, related PTDS prescription and the reason for the Application."
@@ -201,6 +204,10 @@ resources:
   Bundle/sa-example-response-standard-renewal:
     name: "Example Response Bundle - Renewal approved"
     description: "Response to the renewal example (sa-example-submission-standard-renewal): approved."
+    exampleCanonical: https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-response-bundle
+  Bundle/sa-example-response-standard-waiver:
+    name: "Example Response Bundle - Waiver request pending review"
+    description: "Response to the waiver request example (sa-example-submission-standard-waiver): accepted with status PENDING_REVIEW while the waiver is reviewed, so no outcome or Approval Number yet."
     exampleCanonical: https://fhir-ig.digital.health.nz/special-authority/StructureDefinition/sa-response-bundle
   Bundle/sa-example-response-risk:
     name: "Example Response Bundle - RISK Application approved"

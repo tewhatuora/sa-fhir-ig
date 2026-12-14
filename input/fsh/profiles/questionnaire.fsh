@@ -57,7 +57,6 @@ version-pin the canonical (see Form and Criterion Identity).
 * ^status = #draft
 * obeys sa-qr-1 and sa-qr-2 and sa-qr-3 and sa-qr-4
 * extension contains
-    RequestForWaiver named requestForWaiver 0..1 MS and
     ReferringPractitioner named referringPractitioner 0..1 MS
 * identifier MS
 * identifier ^short = "Submitter's own reference, used for support and duplicate investigation"

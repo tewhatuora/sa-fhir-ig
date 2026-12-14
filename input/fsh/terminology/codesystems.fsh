@@ -153,6 +153,9 @@ Description: "Categories of Claim.supportingInfo used on a Special Authority App
 * #application-type "Application type" "Whether the Application is an initial application or a renewal. The type is carried in supportingInfo.code."
 * #application-reason "Application reason" "The reason a non-standard Application is being made, e.g. why a RISK Approval is needed."
 * #comment "Comment" "A free-text comment on the Application, e.g. the clinical justification for an NPPA Application."
+* #request-for-waiver "Request for waiver" "Whether the applicant requests a waiver of the form's clinical criteria: valueBoolean true for a waiver request. Treated as false when absent."
+* #waiver-supporting-information "Waiver supporting information" "Free-text supporting information for a waiver request. Stored for review of the waiver; not used in decisioning."
+* #waiver-clinical-rationale "Waiver clinical rationale" "Free-text clinical rationale for a waiver request. Stored for review of the waiver; not used in decisioning."
 * #no-signature-present "No signature present" "Whether the Application has no signature: valueBoolean true where no signature is present, false where the Application is signed."
 * #exemption "Exemption" "The exemption being applied for. The exemption type is carried in supportingInfo.code."
 

@@ -124,7 +124,10 @@ a `Claim` with `use = preauthorization`. Submitted inside an SA Submission Bundl
     applicationReason 0..1 MS and
     comment 0..1 MS and
     exemption 0..1 MS and
-    noSignaturePresent 0..1 MS
+    noSignaturePresent 0..1 MS and
+    requestForWaiver 0..1 MS and
+    waiverSupportingInformation 0..1 MS and
+    waiverClinicalRationale 0..1 MS
 * supportingInfo[applicationType] ^short = "INITIAL | RENEWAL - optional; determined by the service when absent"
 * supportingInfo[applicationType].category = SASupportingInfoCategoryCS#application-type
 * supportingInfo[applicationType].code 1..1 MS
@@ -151,6 +154,21 @@ a `Claim` with `use = preauthorization`. Submitted inside an SA Submission Bundl
 * supportingInfo[noSignaturePresent].code 0..0
 * supportingInfo[noSignaturePresent].value[x] 1..1 MS
 * supportingInfo[noSignaturePresent].value[x] only boolean
+* supportingInfo[requestForWaiver] ^short = "Whether the applicant requests a waiver - standard Applications only; false when absent"
+* supportingInfo[requestForWaiver].category = SASupportingInfoCategoryCS#request-for-waiver
+* supportingInfo[requestForWaiver].code 0..0
+* supportingInfo[requestForWaiver].value[x] 1..1 MS
+* supportingInfo[requestForWaiver].value[x] only boolean
+* supportingInfo[waiverSupportingInformation] ^short = "Supporting information for a waiver request - waiver Applications only"
+* supportingInfo[waiverSupportingInformation].category = SASupportingInfoCategoryCS#waiver-supporting-information
+* supportingInfo[waiverSupportingInformation].code 0..0
+* supportingInfo[waiverSupportingInformation].value[x] 1..1 MS
+* supportingInfo[waiverSupportingInformation].value[x] only string
+* supportingInfo[waiverClinicalRationale] ^short = "Clinical rationale for a waiver request - waiver Applications only"
+* supportingInfo[waiverClinicalRationale].category = SASupportingInfoCategoryCS#waiver-clinical-rationale
+* supportingInfo[waiverClinicalRationale].code 0..0
+* supportingInfo[waiverClinicalRationale].value[x] 1..1 MS
+* supportingInfo[waiverClinicalRationale].value[x] only string
 * diagnosis 0..0
 * procedure 0..0
 * insurance 1..1
